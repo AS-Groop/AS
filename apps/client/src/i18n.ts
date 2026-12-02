@@ -1,0 +1,138 @@
+import { createI18n } from '@as/ui';
+
+export const { t, useT } = createI18n({
+  uz: {
+    'tab.home': 'Bosh sahifa', 'tab.appointments': 'Yozuvlarim', 'tab.favorites': 'Sevimlilar', 'tab.profile': 'Profil',
+    'common.back': 'Orqaga', 'common.cancel': 'Bekor qilish', 'common.save': 'Saqlash', 'common.close': 'Yopish', 'common.retry': 'Qayta urinish',
+    'common.call': 'Qo\'ng\'iroq', 'common.route': 'Yo\'l', 'common.from': '{price} dan', 'common.error': 'Ma\'lumotni yuklab bo\'lmadi',
+    'common.yes': 'Ha', 'common.no': 'Yo\'q', 'common.notifications': 'Bildirishnomalar',
+
+    'login.title': 'Tizimga kirish', 'login.sub': 'Yozilish va navbatni kuzatish uchun telefon raqamingizni kiriting.',
+
+    'home.tagline': 'Navbatni oldindan ko\'ring', 'home.search': 'Salon yoki usta qidirish',
+    'home.view.salons': 'Salonlar', 'home.view.staff': 'Ustalar', 'home.view.map': 'Xarita',
+    'home.sort.near': 'Yaqin', 'home.sort.rating': 'Reyting', 'home.sort.wait': 'Kam kutish',
+    'home.filter.open': 'Hozir ochiq', 'home.filter.free': 'Hozir bo\'sh',
+    'home.empty': 'Hech narsa topilmadi', 'home.emptyText': 'Qidiruv yoki filtrni o\'zgartirib ko\'ring.',
+    'home.geoOff': 'Joylashuv yoqilmagan — masofa ko\'rsatilmaydi.', 'home.geoAsk': 'Yoqish',
+    'home.active': 'Faol yozuvingiz', 'home.mapHint': 'Salonni tanlash uchun pinni bosing',
+    'cat.barber': 'Sartaroshxona', 'cat.beauty': 'Go\'zallik saloni', 'cat.nails': 'Manikyur', 'cat.massage': 'Massaj', 'cat.soon': 'Tez orada',
+
+    'biz.staffCount': '{n} ta usta', 'biz.open': 'Ochiq', 'biz.closed': 'Yopiq', 'biz.freeStaff': 'Hozir bo\'sh: {n} usta',
+    'biz.wait': '~{time} kutish', 'biz.masters': 'Ustalar', 'biz.noMasters': 'Hozircha ustalar yo\'q', 'biz.about': 'Salon haqida',
+    'biz.notFound': 'Salon topilmadi', 'biz.landmark': 'Mo\'ljal: {text}',
+
+    'staff.notFound': 'Usta topilmadi', 'staff.experience': '{n} yil tajriba', 'staff.queue': 'Bugungi navbat', 'staff.queueEmpty': 'Navbat yo\'q',
+    'staff.queueEmptyText': 'Hozir yozilsangiz, kutmasdan kirasiz.', 'staff.client': 'Mijoz {n}', 'staff.you': 'Siz', 'staff.now': 'Hozir',
+    'staff.services': 'Xizmatlar', 'staff.noServices': 'Usta hali xizmat qo\'shmagan', 'staff.portfolio': 'Ishlaridan namunalar',
+    'staff.reviews': 'Izohlar', 'staff.noReviews': 'Hali izohlar yo\'q', 'staff.reply': 'Usta javobi',
+    'staff.selected': '{n} ta xizmat', 'staff.pick': 'Xizmat tanlang', 'staff.book': 'Yozilish',
+    'staff.offline': 'Usta hozircha onlayn yozuv qabul qilmaydi. Qo\'ng\'iroq qilib yozilishingiz mumkin.',
+    'staff.favAdd': 'Sevimlilarga qo\'shish', 'staff.favRemove': 'Sevimlilardan olib tashlash', 'staff.hours': 'Ish vaqti', 'staff.dayOff': 'Dam olish',
+
+    'book.title': 'Vaqt tanlash', 'book.nearest': 'Eng yaqin vaqtga yozilish', 'book.nearestAt': 'Taxminan {time}', 'book.nearestNone': 'Tizim eng yaqin bo\'sh vaqtni topadi',
+    'book.orPick': 'yoki kun va vaqtni tanlang', 'book.morning': 'Ertalab', 'book.day': 'Kunduzi', 'book.evening': 'Kechqurun',
+    'book.noSlots': 'Bu kunda bo\'sh vaqt yo\'q', 'book.noSlotsText': 'Boshqa kunni tanlab ko\'ring.',
+    'book.note': 'Ustaga izoh (ixtiyoriy)', 'book.notePh': 'Masalan: yon tomoni qisqaroq',
+    'book.confirmTitle': 'Yozuvni tasdiqlang', 'book.master': 'Usta', 'book.services': 'Xizmatlar', 'book.when': 'Vaqt', 'book.duration': 'Davomiyligi',
+    'book.price': 'Narxi', 'book.address': 'Manzil', 'book.nearestWhen': 'Eng yaqin bo\'sh vaqt',
+    'book.rule': 'Vaqtdan 10 daqiqa oldin kelib turing. 5 daqiqadan ko\'p kechiksangiz, bron avtomatik bekor qilinadi. 30 daqiqa oldin eslatma keladi — kelishingizni tasdiqlang.',
+    'book.submit': 'Tasdiqlash', 'book.slotTaken': 'Bu vaqt hozirgina band qilindi. Boshqasini tanlang.', 'book.noServices': 'Avval xizmat tanlang',
+    'book.nameTitle': 'Ismingizni kiriting', 'book.nameHint': 'Usta sizni shu ism bilan ko\'radi', 'book.name': 'Ism',
+    'book.payNote': 'To\'lov salonda, xizmatdan keyin.',
+
+    'appt.title': 'Yozuvlarim', 'appt.active': 'Faol', 'appt.history': 'Tarix', 'appt.empty': 'Yozuvlar yo\'q',
+    'appt.emptyText': 'Usta tanlang va bir necha bosishda yoziling.', 'appt.find': 'Usta topish',
+    'appt.guest': 'Yozuvlaringizni ko\'rish uchun tizimga kiring', 'appt.login': 'Kirish',
+    'appt.ahead': 'Oldingizda {n} kishi', 'appt.aheadNone': 'Siz navbatda birinchisiz', 'appt.estimate': 'Taxminan {from}–{to} da boshlanadi',
+    'appt.delayed': 'Usta kechikmoqda', 'appt.inProgress': 'Xizmat ko\'rsatilmoqda', 'appt.pendingNote': 'Usta tasdiqlashini kuting — odatda bir necha daqiqa.',
+    'appt.askTitle': 'Kelasizmi?', 'appt.askText': 'Usta sizni kutyapti. Iltimos, kelishingizni tasdiqlang.', 'appt.coming': 'Kelaman', 'appt.notComing': 'Kela olmayman',
+    'appt.attendanceYes': 'Kelishingiz tasdiqlangan', 'appt.arrived': 'Usta sizni "keldi" deb belgiladi',
+    'appt.cancelTitle': 'Yozuvni bekor qilasizmi?', 'appt.cancelText': 'Bu vaqt boshqa mijozlar uchun ochiladi.', 'appt.cancelYes': 'Ha, bekor qilish', 'appt.keep': 'Yo\'q, qoldirish',
+    'appt.cancelled': 'Yozuv bekor qilindi', 'appt.notComingTitle': 'Kela olmaysizmi?', 'appt.notComingText': 'Yozuv bekor qilinadi va ustaga xabar boradi.',
+    'appt.rate': 'Baholash', 'appt.again': 'Yana yozilish', 'appt.reason': 'Sabab: {text}', 'appt.autoNoShow': 'Belgilangan vaqtda kelmadingiz',
+    'appt.created': 'Yozildingiz!', 'appt.createdPending': 'So\'rov yuborildi', 'appt.total': 'Jami', 'appt.paid': 'To\'landi',
+    'appt.detail': 'Yozuv', 'appt.notFound': 'Yozuv topilmadi', 'appt.note': 'Izohingiz', 'appt.reviewed': 'Baholangan', 'appt.all': 'Barcha yozuvlar',
+    'appt.confirmed': 'Rahmat! Usta xabardor qilindi.',
+
+    'review.title': 'Xizmatni baholang', 'review.text': 'Izoh (ixtiyoriy)', 'review.ph': 'Nima yoqdi yoki yoqmadi?', 'review.send': 'Yuborish', 'review.thanks': 'Bahoyingiz uchun rahmat!',
+
+    'notif.empty': 'Bildirishnomalar yo\'q', 'notif.emptyText': 'Yozuvlaringiz bo\'yicha xabarlar shu yerda chiqadi.', 'notif.open': 'Yozuvni ochish',
+
+    'fav.title': 'Sevimli ustalar', 'fav.empty': 'Sevimlilar bo\'sh', 'fav.emptyText': 'Usta sahifasidagi yurakchani bosing — keyingi safar tez topasiz.',
+    'fav.guest': 'Sevimli ustalarni saqlash uchun tizimga kiring',
+
+    'profile.title': 'Profil', 'profile.guest': 'Mehmon', 'profile.guestText': 'Yozilish, navbatni kuzatish va sevimlilarni saqlash uchun tizimga kiring.',
+    'profile.name': 'Ism', 'profile.lang': 'Til', 'profile.logout': 'Chiqish', 'profile.delete': 'Akkauntni o\'chirish',
+    'profile.deleteTitle': 'Akkaunt o\'chirilsinmi?', 'profile.deleteText': 'Shaxsiy ma\'lumotlaringiz o\'chiriladi, faol yozuvlar bekor qilinadi. Bu amalni qaytarib bo\'lmaydi.',
+    'profile.deleteYes': 'Ha, o\'chirish', 'profile.saved': 'Saqlandi', 'profile.about': 'Ilova haqida',
+    'profile.aboutText': 'AS — maishiy xizmatlar uchun navbat va bron platformasi. AS-Groop.', 'profile.version': 'Versiya {v}',
+  },
+  ru: {
+    'tab.home': 'Главная', 'tab.appointments': 'Записи', 'tab.favorites': 'Избранное', 'tab.profile': 'Профиль',
+    'common.back': 'Назад', 'common.cancel': 'Отмена', 'common.save': 'Сохранить', 'common.close': 'Закрыть', 'common.retry': 'Повторить',
+    'common.call': 'Позвонить', 'common.route': 'Маршрут', 'common.from': 'от {price}', 'common.error': 'Не удалось загрузить данные',
+    'common.yes': 'Да', 'common.no': 'Нет', 'common.notifications': 'Уведомления',
+
+    'login.title': 'Вход', 'login.sub': 'Введите номер телефона, чтобы записываться и следить за очередью.',
+
+    'home.tagline': 'Смотрите очередь заранее', 'home.search': 'Поиск салона или мастера',
+    'home.view.salons': 'Салоны', 'home.view.staff': 'Мастера', 'home.view.map': 'Карта',
+    'home.sort.near': 'Рядом', 'home.sort.rating': 'Рейтинг', 'home.sort.wait': 'Меньше ждать',
+    'home.filter.open': 'Открыто сейчас', 'home.filter.free': 'Свободен сейчас',
+    'home.empty': 'Ничего не найдено', 'home.emptyText': 'Попробуйте изменить запрос или фильтр.',
+    'home.geoOff': 'Геолокация выключена — расстояние не показывается.', 'home.geoAsk': 'Включить',
+    'home.active': 'Ваша активная запись', 'home.mapHint': 'Нажмите на метку, чтобы выбрать салон',
+    'cat.barber': 'Барбершоп', 'cat.beauty': 'Салон красоты', 'cat.nails': 'Маникюр', 'cat.massage': 'Массаж', 'cat.soon': 'Скоро',
+
+    'biz.staffCount': 'Мастеров: {n}', 'biz.open': 'Открыто', 'biz.closed': 'Закрыто', 'biz.freeStaff': 'Свободно мастеров: {n}',
+    'biz.wait': 'ждать ~{time}', 'biz.masters': 'Мастера', 'biz.noMasters': 'Мастеров пока нет', 'biz.about': 'О салоне',
+    'biz.notFound': 'Салон не найден', 'biz.landmark': 'Ориентир: {text}',
+
+    'staff.notFound': 'Мастер не найден', 'staff.experience': 'Опыт: {n} лет', 'staff.queue': 'Очередь на сегодня', 'staff.queueEmpty': 'Очереди нет',
+    'staff.queueEmptyText': 'Запишитесь сейчас — попадёте без ожидания.', 'staff.client': 'Клиент {n}', 'staff.you': 'Вы', 'staff.now': 'Сейчас',
+    'staff.services': 'Услуги', 'staff.noServices': 'Мастер ещё не добавил услуги', 'staff.portfolio': 'Примеры работ',
+    'staff.reviews': 'Отзывы', 'staff.noReviews': 'Отзывов пока нет', 'staff.reply': 'Ответ мастера',
+    'staff.selected': 'Услуг: {n}', 'staff.pick': 'Выберите услугу', 'staff.book': 'Записаться',
+    'staff.offline': 'Мастер пока не принимает онлайн-записи. Вы можете записаться по телефону.',
+    'staff.favAdd': 'Добавить в избранное', 'staff.favRemove': 'Убрать из избранного', 'staff.hours': 'Время работы', 'staff.dayOff': 'Выходной',
+
+    'book.title': 'Выбор времени', 'book.nearest': 'Записаться на ближайшее время', 'book.nearestAt': 'Примерно в {time}', 'book.nearestNone': 'Система найдёт ближайшее свободное время',
+    'book.orPick': 'или выберите день и время', 'book.morning': 'Утро', 'book.day': 'День', 'book.evening': 'Вечер',
+    'book.noSlots': 'В этот день нет свободного времени', 'book.noSlotsText': 'Попробуйте выбрать другой день.',
+    'book.note': 'Комментарий мастеру (необязательно)', 'book.notePh': 'Например: по бокам покороче',
+    'book.confirmTitle': 'Подтвердите запись', 'book.master': 'Мастер', 'book.services': 'Услуги', 'book.when': 'Время', 'book.duration': 'Длительность',
+    'book.price': 'Стоимость', 'book.address': 'Адрес', 'book.nearestWhen': 'Ближайшее свободное время',
+    'book.rule': 'Приходите за 10 минут до начала. При опоздании более чем на 5 минут запись отменяется автоматически. За 30 минут придёт напоминание — подтвердите, что придёте.',
+    'book.submit': 'Подтвердить', 'book.slotTaken': 'Это время только что заняли. Выберите другое.', 'book.noServices': 'Сначала выберите услугу',
+    'book.nameTitle': 'Введите ваше имя', 'book.nameHint': 'Мастер увидит вас под этим именем', 'book.name': 'Имя',
+    'book.payNote': 'Оплата в салоне, после услуги.',
+
+    'appt.title': 'Мои записи', 'appt.active': 'Активные', 'appt.history': 'История', 'appt.empty': 'Записей нет',
+    'appt.emptyText': 'Выберите мастера и запишитесь в несколько касаний.', 'appt.find': 'Найти мастера',
+    'appt.guest': 'Войдите, чтобы увидеть свои записи', 'appt.login': 'Войти',
+    'appt.ahead': 'Перед вами: {n}', 'appt.aheadNone': 'Вы первый в очереди', 'appt.estimate': 'Начало примерно в {from}–{to}',
+    'appt.delayed': 'Мастер задерживается', 'appt.inProgress': 'Услуга оказывается', 'appt.pendingNote': 'Ожидайте подтверждения мастера — обычно несколько минут.',
+    'appt.askTitle': 'Вы придёте?', 'appt.askText': 'Мастер ждёт вас. Пожалуйста, подтвердите визит.', 'appt.coming': 'Приду', 'appt.notComing': 'Не смогу',
+    'appt.attendanceYes': 'Вы подтвердили визит', 'appt.arrived': 'Мастер отметил, что вы пришли',
+    'appt.cancelTitle': 'Отменить запись?', 'appt.cancelText': 'Это время станет доступно другим клиентам.', 'appt.cancelYes': 'Да, отменить', 'appt.keep': 'Нет, оставить',
+    'appt.cancelled': 'Запись отменена', 'appt.notComingTitle': 'Не сможете прийти?', 'appt.notComingText': 'Запись будет отменена, мастер получит уведомление.',
+    'appt.rate': 'Оценить', 'appt.again': 'Записаться снова', 'appt.reason': 'Причина: {text}', 'appt.autoNoShow': 'Вы не пришли в назначенное время',
+    'appt.created': 'Вы записаны!', 'appt.createdPending': 'Запрос отправлен', 'appt.total': 'Итого', 'appt.paid': 'Оплачено',
+    'appt.detail': 'Запись', 'appt.notFound': 'Запись не найдена', 'appt.note': 'Ваш комментарий', 'appt.reviewed': 'Оценено', 'appt.all': 'Все записи',
+    'appt.confirmed': 'Спасибо! Мастер уведомлён.',
+
+    'review.title': 'Оцените услугу', 'review.text': 'Отзыв (необязательно)', 'review.ph': 'Что понравилось или не понравилось?', 'review.send': 'Отправить', 'review.thanks': 'Спасибо за оценку!',
+
+    'notif.empty': 'Уведомлений нет', 'notif.emptyText': 'Здесь появятся сообщения по вашим записям.', 'notif.open': 'Открыть запись',
+
+    'fav.title': 'Избранные мастера', 'fav.empty': 'В избранном пусто', 'fav.emptyText': 'Нажмите на сердечко на странице мастера — в следующий раз найдёте быстрее.',
+    'fav.guest': 'Войдите, чтобы сохранять избранных мастеров',
+
+    'profile.title': 'Профиль', 'profile.guest': 'Гость', 'profile.guestText': 'Войдите, чтобы записываться, следить за очередью и сохранять избранное.',
+    'profile.name': 'Имя', 'profile.lang': 'Язык', 'profile.logout': 'Выйти', 'profile.delete': 'Удалить аккаунт',
+    'profile.deleteTitle': 'Удалить аккаунт?', 'profile.deleteText': 'Личные данные будут удалены, активные записи отменены. Это действие нельзя отменить.',
+    'profile.deleteYes': 'Да, удалить', 'profile.saved': 'Сохранено', 'profile.about': 'О приложении',
+    'profile.aboutText': 'AS — платформа очередей и записи для бытовых услуг. AS-Groop.', 'profile.version': 'Версия {v}',
+  },
+});
