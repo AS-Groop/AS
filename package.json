@@ -12,7 +12,8 @@
     "test": "pnpm --filter @as/backend test",
     "typecheck": "pnpm -r typecheck",
     "build": "pnpm -r build",
-    "db:reset": "pnpm --filter @as/backend db:reset"
+    "db:reset": "pnpm --filter @as/backend db:reset",
+    "db:demo": "pnpm --filter @as/backend db:demo"
   },
   "packageManager": "pnpm@11.21.0"
 }

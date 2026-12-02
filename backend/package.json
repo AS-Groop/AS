@@ -9,6 +9,7 @@
     "test": "tsx --test src/domain/*.test.ts",
     "smoke": "tsx scripts/smoke.ts",
     "db:reset": "tsx scripts/reset.ts",
+    "db:demo": "tsx scripts/demo.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
