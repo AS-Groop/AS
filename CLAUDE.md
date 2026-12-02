@@ -75,7 +75,7 @@ Navbat, bron, vaqt yoki status bilan bog'liq kod yozishdan oldin `docs/03-QUEUE-
 8. **Moliya maxfiyligi.** Usta faqat o'z tushumini ko'radi. Ega boshqalarnikini faqat `shared` rejimida ko'radi; `rent` rejimida faqat ijara to'lovini kuzatadi (`docs/01`, 4-bo'lim). Buni buzadigan endpoint yozilmaydi.
 9. **Tillar:** `uz` (lotin, asosiy) va `ru`. Matn kodga qattiq yozilmaydi — faqat `createI18n` lug'atlari orqali.
 10. **Usta ilovasi juda sodda.** Asosiy amallar (Boshladim / Tugatdim / + Mijoz) bitta ekranda, katta tugmalar, 2 bosishdan oshmaydi.
-11. **Dizayn:** faqat `packages/ui/src/theme.css` tokenlari. Yangi rang kerak bo'lsa — avval tokenga qo'shiladi.
+11. **Dizayn:** faqat `packages/ui/src/theme.css` tokenlari (kun va tun mavzusi; foydalanuvchi o'zi almashtiradi — `theme.ts`). To'ldirilgan fon ustidagi matn doim juft token bilan: `bg-brand`+`text-on-brand`, `bg-hero`+`text-on-hero`, `bg-danger`+`text-on-danger`; `text-white` faqat rasm ustida. Yangi rang kerak bo'lsa — avval tokenga (ikkala mavzuga) qo'shiladi. UI o'zgargach ikkala mavzuda ko'z bilan tekshiring.
 12. **Shaxsiy ma'lumotlar O'zbekiston hududidagi serverda saqlanadi** (`docs/07`, 4-bo'lim).
 13. **Ko'lamdan tashqari narsa qo'shilmaydi** — avval `docs/06-ROADMAP.md`. Yangi g'oya `docs/08` ga yoziladi.
 
