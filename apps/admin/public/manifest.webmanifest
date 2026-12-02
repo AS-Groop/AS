@@ -1,0 +1,2 @@
+{ "name": "AS Admin", "short_name": "AS Admin", "start_url": "/", "display": "standalone", "background_color": "#f6f4f0", "theme_color": "#1b1815",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

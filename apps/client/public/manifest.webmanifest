@@ -1,0 +1,2 @@
+{ "name": "AS — navbat va bron", "short_name": "AS", "start_url": "/", "display": "standalone", "background_color": "#f6f4f0", "theme_color": "#0e5a47",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }
