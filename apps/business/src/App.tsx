@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { Button, Empty, LocaleSwitch, PageLoader, PhoneLogin, Toaster, useLocale } from '@as/ui';
+import { Button, Empty, LocaleSwitch, PageLoader, PhoneLogin, ThemeToggle, Toaster, useLocale } from '@as/ui';
 import { api, MemberCtx, qc, useMe } from './api.ts';
 import { useT } from './i18n.ts';
 import { Shell } from './layout.tsx';
@@ -22,7 +22,7 @@ function Brand() {
     <div className="mb-8">
       <div className="mb-5 flex items-center justify-between">
         <div className="grid size-14 place-items-center rounded-2xl bg-ink text-xl font-black text-bg">AS</div>
-        <LocaleSwitch />
+        <div className="flex items-center gap-1"><ThemeToggle /><LocaleSwitch /></div>
       </div>
       <h1 className="text-3xl font-extrabold leading-tight">{t('brand')}</h1>
       <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{t('brand.sub')}</p>

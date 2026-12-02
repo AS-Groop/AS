@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
-import { Globe, Info, LogOut, Trash2, UserRound } from 'lucide-react';
+import { Globe, Info, LogOut, SunMoon, Trash2, UserRound } from 'lucide-react';
 import type { User } from '@as/shared';
-import { Avatar, Button, Field, fmtPhone, Input, LocaleSwitch, PageLoader, Section, Sheet, toast, toastError } from '@as/ui';
+import { Avatar, Button, Field, fmtPhone, Input, LocaleSwitch, PageLoader, ThemeSwitch, Section, Sheet, toast, toastError } from '@as/ui';
 import { api, queryClient } from '../api.ts';
 import { useAuth } from '../auth.tsx';
 import { PageTitle } from '../components/Layout.tsx';
@@ -34,7 +34,7 @@ export function ProfilePage() {
   const about = (
     <Section title={t('profile.about')}>
       <div className="flex items-start gap-3 rounded-card bg-surface p-4 shadow-card">
-        <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand text-base font-extrabold text-on-brand">AS</div>
+        <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-hero text-base font-extrabold text-on-hero">AS</div>
         <div className="min-w-0">
           <p className="text-sm leading-relaxed text-muted">{t('profile.aboutText')}</p>
           <p className="mt-1 flex items-center gap-1 text-xs text-faint"><Info className="size-3.5" />{t('profile.version', { v: VERSION })}</p>
@@ -45,6 +45,11 @@ export function ProfilePage() {
   const lang = (
     <div className="flex items-center gap-3 rounded-card bg-surface p-4 shadow-card">
       <Globe className="size-5 text-muted" /><span className="flex-1 text-[15px] font-semibold">{t('profile.lang')}</span><LocaleSwitch />
+    </div>
+  );
+  const theme = (
+    <div className="flex items-center gap-3 rounded-card bg-surface p-4 shadow-card">
+      <SunMoon className="size-5 text-muted" /><span className="flex-1 text-[15px] font-semibold">{t('profile.theme')}</span><ThemeSwitch />
     </div>
   );
 
@@ -62,6 +67,7 @@ export function ProfilePage() {
             <Button block size="lg" onClick={() => requireAuth()}>{t('appt.login')}</Button>
           </div>
           {lang}
+          {theme}
           {about}
         </div>
       </div>
@@ -89,6 +95,7 @@ export function ProfilePage() {
         </form>
 
         {lang}
+        {theme}
         {about}
 
         <div className="space-y-2.5 pb-4">

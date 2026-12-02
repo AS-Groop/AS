@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { CalendarClock, LayoutDashboard, LogOut, Menu, MessageSquareText, ScrollText, Store, Users as UsersIcon, X } from 'lucide-react';
 import type { AdminStats } from '@as/shared';
-import { Avatar, cx, IconButton } from '@as/ui';
+import { Avatar, cx, IconButton, ThemeToggle } from '@as/ui';
 import { api } from './api.ts';
 import { useT } from './i18n.ts';
 
@@ -59,6 +59,7 @@ export function Layout({ onLogout }: { onLogout: () => void }) {
         <p className="truncate text-sm font-bold">{name}</p>
         <p className="truncate text-xs text-faint">{me.data?.login}</p>
       </div>
+      <ThemeToggle />
       <IconButton label={t('logout')} onClick={onLogout}><LogOut className="size-[18px]" /></IconButton>
     </div>
   );

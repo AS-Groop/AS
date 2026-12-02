@@ -73,6 +73,7 @@ const uz = {
   // yana
   'more.profile': 'Profil', 'more.services': 'Xizmatlar', 'more.services.hint': 'Nom, narx va davomiylik', 'more.hours': 'Ish jadvali',
   'more.settings': 'Bron sozlamalari', 'more.settings.hint': 'Vaqt oralig\'i, tasdiqlash, kelmaganlar', 'more.portfolio': 'Portfolio', 'more.reviews': 'Izohlar',
+  'more.theme': 'Mavzu',
   'more.salon': 'Salon', 'more.team': 'Jamoa', 'more.team.hint': 'Ustalarni taklif qilish va boshqarish', 'more.lang': 'Til',
   'prof.photo': 'Rasm yuklash', 'prof.photo.remove': 'Rasmni olib tashlash', 'prof.bio': 'O\'zingiz haqingizda', 'prof.bio.hint': 'Qaysi turmaklarga ustasiz, nimasi bilan ajralib turasiz',
   'prof.exp': 'Tajriba',
@@ -165,6 +166,7 @@ const ru: Record<keyof typeof uz, string> = {
   'rent.empty': 'В салоне нет мастеров-арендаторов', 'rent.none': 'Нет данных об аренде', 'rent.hint': 'Сумму аренды можно задать в разделе «Ещё → Команда».',
   'more.profile': 'Профиль', 'more.services': 'Услуги', 'more.services.hint': 'Название, цена и длительность', 'more.hours': 'График работы',
   'more.settings': 'Настройки записи', 'more.settings.hint': 'Интервал, подтверждение, неявки', 'more.portfolio': 'Портфолио', 'more.reviews': 'Отзывы',
+  'more.theme': 'Тема',
   'more.salon': 'Салон', 'more.team': 'Команда', 'more.team.hint': 'Приглашение и управление мастерами', 'more.lang': 'Язык',
   'prof.photo': 'Загрузить фото', 'prof.photo.remove': 'Убрать фото', 'prof.bio': 'О себе', 'prof.bio.hint': 'Какие стрижки делаете лучше всего, чем отличаетесь',
   'prof.exp': 'Опыт',

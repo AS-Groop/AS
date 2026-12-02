@@ -19,7 +19,7 @@ function StatusBanner() {
         <p className="leading-snug opacity-90">{pending ? t('ban.pending.text') : business.rejectionReason}</p>
       </div>
       {business.status === 'rejected' && staff.role === 'owner' && (
-        <button type="button" onClick={() => nav('/more/salon')} className="shrink-0 rounded-full bg-danger px-3 py-1.5 text-xs font-bold text-white">{t('edit')}</button>
+        <button type="button" onClick={() => nav('/more/salon')} className="shrink-0 rounded-full bg-danger px-3 py-1.5 text-xs font-bold text-on-danger">{t('edit')}</button>
       )}
     </div>
   );
@@ -54,7 +54,7 @@ export function NotificationsBell() {
     <>
       <IconButton label={t('notif.title')} onClick={show} className="relative">
         <Bell className="size-5" />
-        {unread > 0 && <span className="absolute right-1 top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-danger px-1 text-[10px] font-bold text-white">{unread > 9 ? '9+' : unread}</span>}
+        {unread > 0 && <span className="absolute right-1 top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-danger px-1 text-[10px] font-bold text-on-danger">{unread > 9 ? '9+' : unread}</span>}
       </IconButton>
       <Sheet open={open} onClose={() => { setOpen(false); q.refetch(); }} title={t('notif.title')}>
         {!q.data?.items.length ? <Empty icon={<Bell />} title={t('notif.empty')} /> : (

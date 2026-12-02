@@ -3,7 +3,8 @@ import type { Locale } from '@as/shared';
 import { safeStorage } from './api.ts';
 
 const KEY = 'as.locale';
-let current: Locale = (safeStorage.get(KEY) as Locale) || ((navigator.language || '').startsWith('ru') ? 'ru' : 'uz');
+// Standart til — o'zbekcha; foydalanuvchi o'zi almashtirsa, tanlovi saqlanadi
+let current: Locale = safeStorage.get(KEY) === 'ru' ? 'ru' : 'uz';
 const listeners = new Set<() => void>();
 
 export const getLocale = () => current;

@@ -1,11 +1,12 @@
 // Telefon + bir martalik kod orqali kirish. Mijoz va biznes ilovalari uchun umumiy.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Monitor, Moon, Sun } from 'lucide-react';
 import type { AuthResult, Locale } from '@as/shared';
 import type { Api } from './api.ts';
 import { Button, cx, Field, Input, toastError } from './components.tsx';
 import { fmtPhone } from './format.ts';
 import { createI18n, getLocale, setLocale, useLocale } from './i18n.ts';
+import { setTheme, useTheme, type ThemeMode } from './theme.ts';
 
 const { useT } = createI18n({
   uz: {
@@ -33,6 +34,40 @@ export function LocaleSwitch({ className }: { className?: string }) {
         </button>
       ))}
     </div>
+  );
+}
+
+const THEMES: { mode: ThemeMode; icon: typeof Sun; uz: string; ru: string }[] = [
+  { mode: 'light', icon: Sun, uz: 'Kun', ru: 'День' },
+  { mode: 'dark', icon: Moon, uz: 'Tun', ru: 'Ночь' },
+  { mode: 'system', icon: Monitor, uz: 'Avto', ru: 'Авто' },
+];
+/** Kun / tun / avto. compact — faqat belgilar (sarlavha qatori uchun); aks holda yozuvli (sozlamalar uchun). */
+export function ThemeSwitch({ compact, className }: { compact?: boolean; className?: string }) {
+  const { mode } = useTheme();
+  const l = useLocale();
+  return (
+    <div className={cx('inline-flex rounded-full bg-surface-2 p-0.5 text-xs font-bold', className)} role="radiogroup">
+      {THEMES.map((x) => (
+        <button key={x.mode} type="button" role="radio" aria-checked={mode === x.mode} aria-label={x[l]} title={x[l]} onClick={() => setTheme(x.mode)}
+          className={cx('inline-flex h-7 items-center gap-1 rounded-full transition', compact ? 'px-2' : 'px-2.5', mode === x.mode ? 'bg-surface text-ink shadow-card' : 'text-muted')}>
+          <x.icon className="size-3.5" />{!compact && x[l]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Sarlavha qatori uchun bitta tugma: kun ↔ tun */
+export function ThemeToggle({ className }: { className?: string }) {
+  const { dark } = useTheme();
+  const l = useLocale();
+  const label = dark ? (l === 'ru' ? 'Светлая тема' : 'Kunduzgi rejim') : (l === 'ru' ? 'Тёмная тема' : 'Tungi rejim');
+  return (
+    <button type="button" aria-label={label} title={label} onClick={() => setTheme(dark ? 'light' : 'dark')}
+      className={cx('grid size-10 shrink-0 place-items-center rounded-full text-ink transition hover:bg-surface-2 active:scale-95', className)}>
+      {dark ? <Sun className="size-[21px]" /> : <Moon className="size-[21px]" />}
+    </button>
   );
 }
 

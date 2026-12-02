@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { CalendarCog, ChevronRight, Clock4, Images, Languages, LogOut, Scissors, Star, Store, User, Users } from 'lucide-react';
-import { Avatar, Card, LocaleSwitch, Stars, useLocale } from '@as/ui';
+import { CalendarCog, ChevronRight, Clock4, Images, Languages, LogOut, Scissors, Star, Store, SunMoon, User, Users } from 'lucide-react';
+import { Avatar, Card, LocaleSwitch, Stars, ThemeSwitch, useLocale } from '@as/ui';
 import { api, qc, useMember } from '../api.ts';
 import { useT } from '../i18n.ts';
 import { TabHeader } from '../layout.tsx';
@@ -58,6 +58,11 @@ export function More({ onLogout }: { onLogout: () => void }) {
             <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface-2"><Languages className="size-[18px]" /></span>
             <span className="flex-1 text-[15px] font-semibold">{t('more.lang')}</span>
             <LocaleSwitch />
+          </div>
+          <div className="flex h-[60px] items-center gap-3 px-4">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface-2"><SunMoon className="size-[18px]" /></span>
+            <span className="flex-1 text-[15px] font-semibold">{t('more.theme')}</span>
+            <ThemeSwitch />
           </div>
           <button type="button" onClick={() => ask({ title: t('logout.q'), yes: t('logout'), danger: true, onYes: onLogout })}
             className="flex h-[60px] w-full items-center gap-3 px-4 text-left text-danger transition hover:bg-danger-soft">

@@ -65,7 +65,7 @@ function ReportBody({ r, showChart }: { r: Report; showChart: boolean }) {
   for (let d = r.from; d <= r.to; d = addDays(d, 1)) days.push(d);
   return (
     <>
-      <Card className="bg-brand p-5 text-on-brand">
+      <Card className="bg-hero p-5 text-on-hero">
         <div className="text-sm font-semibold opacity-80">{t('rep.revenue')}</div>
         <div className="mt-1 text-3xl font-extrabold tnum">{fmtMoney(x.revenue)}</div>
         <div className="mt-3 flex gap-5 text-sm">

@@ -1,33 +1,48 @@
-/* AS dizayn tokenlari. Har bir ilova index.css da: @import "tailwindcss"; @import "@as/ui/theme.css"; */
+/* AS dizayn tokenlari. Har bir ilova index.css da: @import "tailwindcss"; @import "@as/ui/theme.css";
+ *
+ * Rang qoidalari (buzilmasin):
+ *  - To'ldirilgan fon ustidagi matn uchun DOIM juft token: bg-brand → text-on-brand, bg-ok → text-on-ok,
+ *    bg-warn → text-on-warn, bg-danger → text-on-danger, bg-ink → text-bg. `text-white` faqat rasm ustida.
+ *  - Asosiy raqam kartochkasi: bg-hero + text-on-hero (tungi mavzuda ko'zni qamashtirmaydi).
+ *  - Yumshoq fon: bg-*-soft + text-* (masalan bg-ok-soft text-ok).
+ *  - Oddiy matn: text-ink (asosiy), text-muted (ikkinchi darajali), text-faint (faqat yordamchi belgi).
+ *  - Mavzu: <html data-theme="light|dark">; atribut bo'lmasa — tizim sozlamasi (theme.ts).
+ */
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --color-bg: #f6f4f0;
+  --color-bg: #f4f2ee;
   --color-surface: #ffffff;
-  --color-surface-2: #efece6;
-  --color-ink: #1b1815;
-  --color-muted: #6f6a62;
-  --color-faint: #a39d93;
-  --color-line: #e4dfd6;
+  --color-surface-2: #ece9e3;
+  --color-ink: #1a1815;
+  --color-muted: #5f5a52;
+  --color-faint: #8f897e;
+  --color-line: #e0dbd1;
 
   --color-brand: #0e5a47;
   --color-brand-strong: #0a4536;
-  --color-brand-soft: #dcefe8;
+  --color-brand-soft: #d9ede6;
   --color-on-brand: #ffffff;
+  /* Asosiy raqam kartochkasi (tushum, faol bron): ikkala mavzuda ham to'q yashil + oq matn */
+  --color-hero: #0e5a47;
+  --color-on-hero: #ffffff;
 
-  --color-ok: #15803d;
-  --color-ok-soft: #dcf5e3;
-  --color-warn: #b45309;
-  --color-warn-soft: #fdecc8;
+  --color-ok: #137a3a;
+  --color-ok-soft: #d9f2e0;
+  --color-on-ok: #ffffff;
+  --color-warn: #a54a06;
+  --color-warn-soft: #fbe8c4;
+  --color-on-warn: #ffffff;
   --color-danger: #b42318;
-  --color-danger-soft: #fde4e1;
+  --color-danger-soft: #fbe1de;
+  --color-on-danger: #ffffff;
   --color-info: #1d4ed8;
-  --color-info-soft: #dfe9ff;
-  --color-star: #e8a013;
+  --color-info-soft: #dde7ff;
+  --color-star: #e09a0f;
 
   --radius-card: 1.25rem;
-  --shadow-card: 0 1px 2px rgb(27 24 21 / 0.04), 0 4px 16px rgb(27 24 21 / 0.05);
-  --shadow-pop: 0 12px 40px rgb(27 24 21 / 0.18);
+  --shadow-card: 0 1px 2px rgb(27 24 21 / 0.05), 0 4px 16px rgb(27 24 21 / 0.06);
+  --shadow-pop: 0 12px 40px rgb(27 24 21 / 0.2);
 
   --animate-sheet-up: sheet-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-fade-in: fade-in 0.18s ease-out;
@@ -35,33 +50,73 @@
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 }
 
+/* Tungi mavzu: qo'lda tanlangan (data-theme="dark") yoki tizim bo'yicha (atribut yo'q).
+   Ikkala blok bir xil bo'lishi shart — qiymat o'zgarsa ikkalasida ham o'zgartiring. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0f0e0d;
+  --color-surface: #1b1917;
+  --color-surface-2: #282522;
+  --color-ink: #f4f1ec;
+  --color-muted: #b3aca1;
+  --color-faint: #827b71;
+  --color-line: #35312c;
+  --color-brand: #2fa888;
+  --color-brand-strong: #52c9a8;
+  --color-brand-soft: #143a30;
+  --color-on-brand: #04130e;
+  --color-hero: #134a3c;
+  --color-on-hero: #f1fbf7;
+  --color-ok: #4ade80;
+  --color-ok-soft: #123420;
+  --color-on-ok: #04130a;
+  --color-warn: #fbbf24;
+  --color-warn-soft: #3d2c0b;
+  --color-on-warn: #1c1303;
+  --color-danger: #ff7b72;
+  --color-danger-soft: #401917;
+  --color-on-danger: #1f0806;
+  --color-info: #86abff;
+  --color-info-soft: #18264a;
+  --color-star: #f2b530;
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 4px 16px rgb(0 0 0 / 0.3);
+  --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.06), 0 16px 48px rgb(0 0 0 / 0.6);
+}
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #121110;
-    --color-surface: #1c1a18;
-    --color-surface-2: #262320;
-    --color-ink: #f3efe9;
-    --color-muted: #a8a197;
-    --color-faint: #756f66;
-    --color-line: #302c28;
-    --color-brand: #2fa585;
-    --color-brand-strong: #46bb9a;
-    --color-brand-soft: #16332b;
-    --color-on-brand: #06120e;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #0f0e0d;
+    --color-surface: #1b1917;
+    --color-surface-2: #282522;
+    --color-ink: #f4f1ec;
+    --color-muted: #b3aca1;
+    --color-faint: #827b71;
+    --color-line: #35312c;
+    --color-brand: #2fa888;
+    --color-brand-strong: #52c9a8;
+    --color-brand-soft: #143a30;
+    --color-on-brand: #04130e;
+    --color-hero: #134a3c;
+    --color-on-hero: #f1fbf7;
     --color-ok: #4ade80;
-    --color-ok-soft: #12301d;
+    --color-ok-soft: #123420;
+    --color-on-ok: #04130a;
     --color-warn: #fbbf24;
-    --color-warn-soft: #3a2a0c;
-    --color-danger: #f87171;
-    --color-danger-soft: #3b1614;
-    --color-info: #7aa2ff;
-    --color-info-soft: #17233f;
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+    --color-warn-soft: #3d2c0b;
+    --color-on-warn: #1c1303;
+    --color-danger: #ff7b72;
+    --color-danger-soft: #401917;
+    --color-on-danger: #1f0806;
+    --color-info: #86abff;
+    --color-info-soft: #18264a;
+    --color-star: #f2b530;
+    --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 4px 16px rgb(0 0 0 / 0.3);
+    --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.06), 0 16px 48px rgb(0 0 0 / 0.6);
   }
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; color-scheme: light dark; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: light; }
   body {
     background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none;
@@ -85,3 +140,6 @@
 .as-pin[data-active="true"] { outline: 3px solid var(--color-ink); z-index: 1000 !important; }
 .as-me { width: 16px; height: 16px; border-radius: 50%; background: #2563eb; border: 3px solid #fff; box-shadow: 0 0 0 6px rgb(37 99 235 / 0.25); transform: translate(-50%, -50%); }
 .leaflet-container { font-family: var(--font-sans); background: var(--color-surface-2); }
+/* Tungi mavzuda xarita plitalari ko'zni qamashtirmasin */
+:root[data-theme="dark"] .leaflet-tile-pane { filter: brightness(0.75) contrast(1.1) saturate(0.8); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .leaflet-tile-pane { filter: brightness(0.75) contrast(1.1) saturate(0.8); } }

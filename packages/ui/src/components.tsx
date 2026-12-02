@@ -15,13 +15,15 @@ const VARIANT: Record<Variant, string> = {
   ghost: 'text-ink hover:bg-surface-2',
   danger: 'bg-danger-soft text-danger hover:brightness-95 active:scale-[0.98]',
 };
-const SIZE = { sm: 'h-9 px-3 text-sm rounded-xl gap-1.5', md: 'h-12 px-5 text-[15px] rounded-2xl gap-2', lg: 'h-14 px-6 text-base rounded-2xl gap-2' };
+const SIZE = { sm: 'h-9 px-3 text-sm rounded-xl gap-1.5 whitespace-nowrap', md: 'h-12 px-4 text-[15px] rounded-2xl gap-2 whitespace-nowrap', lg: 'h-14 px-6 text-base rounded-2xl gap-2' };
 
 export function Button({ variant = 'primary', size = 'md', loading, block, className, children, disabled, ...rest }:
   ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: keyof typeof SIZE; loading?: boolean; block?: boolean }) {
   return (
     <button {...rest} disabled={disabled || loading}
-      className={cx('inline-flex items-center justify-center font-semibold transition select-none disabled:opacity-50 disabled:active:scale-100',
+      className={cx('inline-flex items-center justify-center font-semibold transition select-none disabled:active:scale-100',
+        // O'chirilgan tugma: xira rang emas, aniq "nofaol" ko'rinish (ikkala mavzuda o'qiladi)
+        !loading && 'disabled:border-transparent disabled:bg-surface-2 disabled:text-faint disabled:hover:bg-surface-2', loading && 'disabled:opacity-80',
         VARIANT[variant], SIZE[size], block && 'w-full', className)}>
       {loading ? <Loader2 className="size-5 animate-spin" /> : children}
     </button>
@@ -39,7 +41,8 @@ export function IconButton({ className, label, children, ...rest }: ButtonHTMLAt
 
 // ---------- Konteynerlar
 export function Card({ className, children, onClick }: { className?: string; children: ReactNode; onClick?: () => void }) {
-  const cls = cx('rounded-card bg-surface shadow-card', onClick && 'cursor-pointer transition active:scale-[0.99] hover:shadow-pop/20 text-left w-full', className);
+  // className o'z fonini bersa (bg-…), standart fon qo'shilmaydi — aks holda ikkala klass to'qnashib, matn ko'rinmay qoladi
+  const cls = cx('rounded-card shadow-card', !/(^|s)bg-/.test(className ?? '') && 'bg-surface', onClick && 'cursor-pointer transition active:scale-[0.99] hover:shadow-pop/20 text-left w-full', className);
   return onClick ? <button type="button" onClick={onClick} className={cls}>{children}</button> : <div className={cls}>{children}</div>;
 }
 

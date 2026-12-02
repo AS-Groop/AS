@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router';
 import { Bell, ChevronRight, Hand, LocateFixed, Scissors, Search, Sparkles, X } from 'lucide-react';
 import type { Appointment, BusinessCard, StaffCard } from '@as/shared';
-import { Avatar, Chip, cx, Empty, fmtDateTime, LIVE_COLOR, LocaleSwitch, MapView, Segmented, useEvents, type MapPoint } from '@as/ui';
+import { Avatar, Chip, cx, Empty, fmtDateTime, LIVE_COLOR, MapView, ThemeToggle, Segmented, useEvents, type MapPoint } from '@as/ui';
 import { api, isActive, qs, queryClient } from '../api.ts';
 import { useNotifications } from '../App.tsx';
 import { useAuth, useGeoParams } from '../auth.tsx';
@@ -62,16 +62,16 @@ export function Home() {
   return (
     <div>
       <header className="flex items-center gap-3 px-4 pb-1 pt-4">
-        <div className="grid size-11 place-items-center rounded-2xl bg-brand text-lg font-extrabold tracking-tight text-on-brand">AS</div>
+        <div className="grid size-11 place-items-center rounded-2xl bg-hero text-lg font-extrabold tracking-tight text-on-hero">AS</div>
         <div className="min-w-0 flex-1">
           <p className="truncate text-lg font-extrabold leading-tight">{user?.name || 'AS'}</p>
           <p className="truncate text-xs font-medium text-muted">{t('home.tagline')}</p>
         </div>
-        <LocaleSwitch />
+        <ThemeToggle />
         <Link to="/notifications" aria-label={t('common.notifications')} className="relative grid size-10 place-items-center rounded-full hover:bg-surface-2">
           <Bell className="size-[22px]" />
           {!!notif.data?.unread && (
-            <span className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-danger px-1 text-[10px] font-bold text-white">{Math.min(notif.data.unread, 99)}</span>
+            <span className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-danger px-1 text-[10px] font-bold text-on-danger">{Math.min(notif.data.unread, 99)}</span>
           )}
         </Link>
       </header>
@@ -137,7 +137,7 @@ function ActiveBanner({ a }: { a: Appointment }) {
   const t = useT();
   const today = a.aheadCount !== null;
   return (
-    <Link to={`/appointments/${a.id}`} className="flex items-center gap-3 rounded-card bg-brand p-3.5 text-on-brand shadow-card transition active:scale-[0.99]">
+    <Link to={`/appointments/${a.id}`} className="flex items-center gap-3 rounded-card bg-hero p-3.5 text-on-hero shadow-card transition active:scale-[0.99]">
       <Avatar name={a.staffName} src={api.fileUrl(a.staffAvatarUrl)} size={44} className="ring-2 ring-white/30" />
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-bold uppercase tracking-wide opacity-80">{t('home.active')}</p>

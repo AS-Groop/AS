@@ -161,7 +161,7 @@ function Queue({ items }: { items: QueueItem[] }) {
         if (!q.mine) n++;
         return (
           <li key={i} className={cx('flex items-center gap-3 px-4 py-3', i > 0 && 'border-t border-line', q.mine && 'bg-brand-soft')}>
-            <span className={cx('grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold', current ? 'bg-ok text-white' : q.mine ? 'bg-brand text-on-brand' : 'bg-surface-2 text-muted')}>
+            <span className={cx('grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold', current ? 'bg-ok text-on-ok' : q.mine ? 'bg-brand text-on-brand' : 'bg-surface-2 text-muted')}>
               {current ? <Scissors className="size-4" /> : i + 1}
             </span>
             <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{q.mine ? t('staff.you') : t('staff.client', { n })}</span>

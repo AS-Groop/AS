@@ -72,7 +72,7 @@ export function Today() {
 
       {staff.providesServices && (
         <button type="button" onClick={() => setAdding(true)}
-          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 z-20 inline-flex h-16 -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-7 text-lg font-extrabold text-bg shadow-pop transition active:scale-95">
+          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-[max(1rem,calc(50%-13rem))] z-20 inline-flex h-16 items-center gap-2 rounded-full bg-ink px-7 text-lg font-extrabold text-bg shadow-pop transition active:scale-95">
           <Plus className="size-6" />{t('add.fab')}
         </button>
       )}

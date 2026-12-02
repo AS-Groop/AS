@@ -63,7 +63,7 @@ export const { t, useT } = createI18n({
     'fav.guest': 'Sevimli ustalarni saqlash uchun tizimga kiring',
 
     'profile.title': 'Profil', 'profile.guest': 'Mehmon', 'profile.guestText': 'Yozilish, navbatni kuzatish va sevimlilarni saqlash uchun tizimga kiring.',
-    'profile.name': 'Ism', 'profile.lang': 'Til', 'profile.logout': 'Chiqish', 'profile.delete': 'Akkauntni o\'chirish',
+    'profile.name': 'Ism', 'profile.lang': 'Til', 'profile.theme': 'Mavzu', 'profile.logout': 'Chiqish', 'profile.delete': 'Akkauntni o\'chirish',
     'profile.deleteTitle': 'Akkaunt o\'chirilsinmi?', 'profile.deleteText': 'Shaxsiy ma\'lumotlaringiz o\'chiriladi, faol yozuvlar bekor qilinadi. Bu amalni qaytarib bo\'lmaydi.',
     'profile.deleteYes': 'Ha, o\'chirish', 'profile.saved': 'Saqlandi', 'profile.about': 'Ilova haqida',
     'profile.aboutText': 'AS — maishiy xizmatlar uchun navbat va bron platformasi. AS-Groop.', 'profile.version': 'Versiya {v}',
@@ -130,7 +130,7 @@ export const { t, useT } = createI18n({
     'fav.guest': 'Войдите, чтобы сохранять избранных мастеров',
 
     'profile.title': 'Профиль', 'profile.guest': 'Гость', 'profile.guestText': 'Войдите, чтобы записываться, следить за очередью и сохранять избранное.',
-    'profile.name': 'Имя', 'profile.lang': 'Язык', 'profile.logout': 'Выйти', 'profile.delete': 'Удалить аккаунт',
+    'profile.name': 'Имя', 'profile.lang': 'Язык', 'profile.theme': 'Тема', 'profile.logout': 'Выйти', 'profile.delete': 'Удалить аккаунт',
     'profile.deleteTitle': 'Удалить аккаунт?', 'profile.deleteText': 'Личные данные будут удалены, активные записи отменены. Это действие нельзя отменить.',
     'profile.deleteYes': 'Да, удалить', 'profile.saved': 'Сохранено', 'profile.about': 'О приложении',
     'profile.aboutText': 'AS — платформа очередей и записи для бытовых услуг. AS-Groop.', 'profile.version': 'Версия {v}',

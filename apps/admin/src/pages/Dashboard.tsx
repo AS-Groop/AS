@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { CalendarCheck, CalendarClock, CalendarDays, CircleDollarSign, Hourglass, MessageSquareText, Scissors, Store, UserX, Users } from 'lucide-react';
 import type { AdminStats } from '@as/shared';
-import { cx, fmtMoney, PageLoader } from '@as/ui';
+import { cx, fmtMoney, fmtMoneyShort, PageLoader } from '@as/ui';
 import { api } from '../api.ts';
 import { useT } from '../i18n.ts';
 import { PageHeader, QueryError } from '../ui.tsx';
@@ -87,7 +87,7 @@ export function Dashboard() {
             <Stat icon={<CalendarClock />} label={t('d.week')} value={s.appointmentsWeek} hint={t('d.last7')} />
             <Stat icon={<CalendarCheck />} label={t('d.completedWeek')} value={s.completedWeek} hint={t('d.last7')} />
             <Stat icon={<UserX />} label={t('d.noShow')} value={s.noShowWeek} hint={t('d.noShowRate', { p: rate })} />
-            <Stat icon={<CircleDollarSign />} label={t('d.revenue')} value={fmtMoney(s.revenueWeek)} hint={t('d.last7')} />
+            <Stat icon={<CircleDollarSign />} label={t('d.revenue')} value={<span title={fmtMoney(s.revenueWeek)}>{fmtMoneyShort(s.revenueWeek)}</span>} hint={t('d.last7')} />
           </div>
           <Chart data={s.byDay} />
         </div>
