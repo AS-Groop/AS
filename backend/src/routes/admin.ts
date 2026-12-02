@@ -67,8 +67,11 @@ export async function adminRoutes(app: FastifyInstance) {
     const admin = await requireAdmin(req);
     const b = z.object({ status: z.enum(['active', 'rejected', 'suspended', 'pending_review']), reason: z.string().trim().max(300).default('') }).parse(req.body);
     if ((b.status === 'rejected' || b.status === 'suspended') && b.reason.length < 3) throw bad('REASON_REQUIRED', 'Sababni yozing');
+    const before = await db.one(`select status from businesses where id = $1`, [idParam(req)]);
+    if (!before) throw notFound();
+    // Holat o'zgarmagan bo'lsa — takroriy audit yozuvi va xabar yaratilmaydi
+    if (before.status === b.status) return { ok: true };
     const biz = await db.one(`update businesses set status = $2, rejection_reason = $3 where id = $1 returning *`, [idParam(req), b.status, b.reason || null]);
-    if (!biz) throw notFound();
     await audit(admin, `business.${b.status}`, 'business', biz.id, { reason: b.reason });
     const key = { active: 'business_approved', rejected: 'business_rejected', suspended: 'business_suspended' }[b.status as string];
     if (key) {

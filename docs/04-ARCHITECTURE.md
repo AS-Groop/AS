@@ -1,6 +1,16 @@
 # 04 — Arxitektura va texnologiyalar
 
-> **Holat: TAVSIYA.** Egasi hali tasdiqlamagan. Tasdiqlangach `08-OPEN-QUESTIONS.md` dagi qarorlar jurnaliga yoziladi va shu belgi olib tashlanadi. Egasining tajribasi yoki jamoasi boshqa stekka mos bo'lsa — stek o'zgarishi mumkin, tamoyillar (2-bo'lim) qoladi.
+> **Holat (2026-12-02): birinchi versiya boshqa stekda qurilgan.** Egasi "avval uchala ilovani sinab ko'ramiz, mobil yoki Telegram ilova bo'lishini keyin hal qilamiz" degani uchun ilovalar **veb** (React + Vite), server **Fastify** da yozildi. Amaldagi stek va kod xaritasi: `09-DEVELOPMENT.md`. Bu hujjatning 2-bo'limi (tamoyillar), 4–6 va 8–13-bo'limlari kuchda; 1, 3 va 7-bo'limlardagi Flutter / NestJS / Redis / WebSocket / PostGIS — keyingi bosqich uchun mo'ljal, hozirgi kod emas.
+>
+> | Reja | Hozirgi kod |
+> |---|---|
+> | Flutter mobil ilovalar | React veb-ilovalar (telefonga moslashgan) |
+> | NestJS + ORM | Fastify + oddiy SQL |
+> | WebSocket | Server-Sent Events |
+> | Redis + BullMQ | Jarayon ichidagi taymer va hodisalar shinasi |
+> | PostGIS | lat/lng + masofa formulasi |
+> | Access + refresh token | Bazada saqlanadigan 60 kunlik sessiya tokeni (bekor qilinadi) |
+> | Yandex MapKit | Leaflet + OpenStreetMap (`packages/ui/src/map.tsx` ortida) |
 
 ## 1. Umumiy sxema
 

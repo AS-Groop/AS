@@ -1,6 +1,15 @@
 # 05 — Ma'lumotlar modeli
 
-Mantiqiy model. Aniq sxema migratsiyalarda bo'ladi; bu hujjat — niyat va invariantlar. Nomlar inglizcha, umumiy (vertikalga bog'lanmagan).
+Mantiqiy model. **Aniq sxema — `backend/migrations/001_init.sql`**; bu hujjat — niyat va invariantlar. Nomlar inglizcha, umumiy (vertikalga bog'lanmagan).
+
+> **Amaldagi sxemaning bu hujjatdan farqlari (2026-12-02):**
+> - Xizmatlar **ustaga tegishli** (`services.staff_id`): salon katalogi va `staff_services` jadvali yo'q. Sabab: ijara rejimida har usta o'z narxini o'zi belgilaydi. Shablonlar `service_templates` da.
+> - `businesses`: `finance_mode` (`shared` / `rent` / `private`) qo'shilgan; `slug`, `organization_id`, `amenities`, `settings` hali yo'q; koordinata `lat`, `lng` (PostGIS emas); rasmlar `cover_url` + `photos` (jsonb), `business_media` jadvali yo'q; `business_hours` yo'q — salonning ochiqligi ustalar jadvalidan hisoblanadi.
+> - `staff_members`: bron sozlamalari alohida ustunlarda (`slot_step_min`, `buffer_min`, `max_advance_days`, `auto_confirm`, `accepts_online`, `auto_no_show`), `rent_amount` (oylik ijara), `experience_years`.
+> - `working_hours` (`start_min`, `end_min` — kun boshidan daqiqalar) va `time_off` (`kind`: break / day_off / blocked / finished).
+> - `appointments`: `estimated_start` saqlanmaydi (hisoblanadi); qo'shilgan: `attendance` (unknown / asked / yes / no), `arrived_at`, `reminder_sent_at`, `arrival_prompt_sent_at`, `delay_notified_min`, `review_prompted_at`, `created_by`.
+> - Yangi: `rent_payments` (ijara to'lovlari), `admins` (alohida jadval), `portfolio`. `sessions` foydalanuvchi yoki adminga bog'lanadi.
+> - Hali yo'q: `devices`, `reports` (shikoyatlar), `expenses`, `subscriptions`, `notification_deliveries`, `app_config`, `client_staff_notes`.
 
 Umumiy qoidalar: birlamchi kalit — UUID (v7); har jadvalda `created_at`, `updated_at`; o'chirish asosan yumshoq (`deleted_at`); vaqt — `timestamptz` (UTC); pul — `bigint`, so'mda; telefon — E.164.
 

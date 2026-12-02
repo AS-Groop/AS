@@ -1,5 +1,7 @@
 # 06 — Yo'l xaritasi
 
+> **Holat (2026-12-02).** Egasi tayyorgarlik bosqichini kutmasdan qurishni boshlashga qaror qildi: uchala ilovaning birinchi veb-versiyasi va server yozildi (Faza 1 ning 1.1–1.5 bandlaridagi asosiy funksiyalar, soddalashtirilgan ko'rinishda). Faza 0 dagi suhbatlar va tashkiliy ishlar (yuridik shakl, SMS, xosting) **hali ochiq** va pilotdan oldin bajarilishi shart. Hozirgi navbat: (1) egasi ilovalarni sinaydi va kamchiliklar tuzatiladi; (2) mobil / Telegram qarori (`08`, S-15); (3) ilova yopiq bo'lganda bildirishnoma (S-16) va SMS (S-7); (4) xosting va chiqarish. Kodda nima bor va nima yo'q: `09-DEVELOPMENT.md`.
+
 Muddatlar — 1 asosiy dasturchi + Claude yordamida ishlash uchun taxmin. Haqiqiy muddat egasining tajribasi va ajratadigan vaqtiga bog'liq; birinchi 2 haftadan keyin qayta baholanadi.
 
 ## Faza 0 — Tekshirish va tayyorgarlik (1–2 hafta, kod yozilmaydi)

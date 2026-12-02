@@ -4,21 +4,45 @@
 
 ## Loyiha nima
 
-Maishiy xizmat ko'rsatish joylari (sartaroshxona, go'zallik saloni va h.k.) uchun **navbat va bron qilish platformasi**. Bozor: O'zbekiston. Birinchi vertikal: **erkaklar sartaroshxonalari**.
+**AS** (to'liq nomi **AS-Groop**) — maishiy xizmat ko'rsatish joylari uchun **navbat va bron qilish platformasi**. Bozor: O'zbekiston. Birinchi vertikal: **erkaklar sartaroshxonalari**. Repozitoriy: `github.com/AS-Groop/AS`.
 
-Ishchi nom: hali tanlanmagan (`docs/08-OPEN-QUESTIONS.md`, S-1).
+Mahsulot qismlari (hammasi shu monorepoda):
 
-Mahsulot 4 qismdan iborat:
-1. **Mijoz ilovasi** (mobil) — sartaroshxona/sartarosh topish, jonli navbatni ko'rish, yozilish, baholash.
-2. **Biznes ilovasi** (mobil) — sartarosh va salon egasi uchun: navbatni boshqarish, profil, xizmatlar, hisob-kitob.
-3. **Admin panel** (veb) — platforma jamoasi uchun: moderatsiya, onboarding, qo'llab-quvvatlash.
-4. **Backend** — yagona API, real-time, bildirishnomalar.
+| Qism | Papka | Port | Kim uchun |
+|---|---|---|---|
+| Backend API | `backend/` | 4100 | Hamma ilovalar uchun yagona server |
+| Mijoz ilovasi | `apps/client/` | 5171 | Salon/usta topish, jonli navbat, yozilish, baholash |
+| Biznes ilovasi | `apps/business/` | 5172 | Usta va salon egasi: navbat, jadval, xizmatlar, hisob-kitob |
+| Admin panel | `apps/admin/` | 5173 | Platforma jamoasi: moderatsiya, nazorat, statistika |
+| Umumiy tiplar | `packages/shared/` | — | API shartnomasi (TypeScript tiplari) |
+| Umumiy UI | `packages/ui/` | — | Dizayn tokenlari, komponentlar, API mijozi, tarjima, xarita |
 
-## Hozirgi holat
+Hozir uchala ilova ham **veb-ilova** (telefonga moslashgan). Keyin Telegram Mini App yoki mobil ilovaga o'rash haqida qaror qilinadi — kod bunga tayyor (`docs/08`, S-15).
 
-- **Bosqich:** rejalashtirish tugadi, kod hali yozilmagan (2026-12-02).
-- **Keyingi qadam:** `docs/08-OPEN-QUESTIONS.md` dagi bloklovchi savollarni egasi bilan hal qilish → `docs/06-ROADMAP.md` dagi Faza 1 ni boshlash.
-- Texnologiya steki **tavsiya** holatida, egasi hali tasdiqlamagan (`docs/04-ARCHITECTURE.md`).
+## Ishga tushirish
+
+```bash
+pnpm install          # birinchi marta
+pnpm dev              # API + 3 ta ilova birga
+pnpm dev:api          # faqat server (yoki dev:client / dev:business / dev:admin)
+pnpm test             # navbat mantig'ining unit testlari
+pnpm --filter @as/backend smoke   # ishlab turgan serverga qarshi to'liq oqim sinovi
+pnpm typecheck        # barcha paketlar
+pnpm db:reset         # ishlab chiqish bazasini tozalash (server to'xtatilgan bo'lsin)
+```
+
+- Baza: ishlab chiqishda **ichki PostgreSQL** o'zi ishga tushadi (`backend/.data/`, port 54329) — hech narsa o'rnatish shart emas. Productionda `DATABASE_URL` beriladi.
+- Namunaviy ma'lumotlar (5 salon, 11 usta) birinchi ishga tushirishda yuklanadi.
+- Kirish kodi (SMS) hozircha yuborilmaydi: sinov rejimida kod ekranda ko'rsatiladi.
+- Sinov akkauntlari: ustalar `+998 90 000 00 01` … `11` (01 — "Barber House" egasi); admin — login `admin`, parol `admin12345` (`ADMIN_PASSWORD` bilan o'zgartiriladi).
+- To'liq yo'riqnoma, kod xaritasi va API ro'yxati: **`docs/09-DEVELOPMENT.md`**.
+
+## Hozirgi holat (2026-12-02)
+
+- Backend to'liq ishlaydi va sinovdan o'tgan (10 unit test + 11 bosqichli smoke test).
+- Uchala veb-ilovaning birinchi versiyasi yozilgan; **haqiqiy foydalanuvchilar bilan hali sinalmagan**.
+- Keyingi qadam: egasi ilovalarni sinab ko'radi → kamchiliklar tuzatiladi → Telegram/mobil qarori → SMS va xosting.
+- Qilinmagan ishlar ro'yxati: `docs/09-DEVELOPMENT.md`, "Ma'lum cheklovlar" bo'limi.
 
 Holat o'zgarsa shu bo'limni yangilang.
 
@@ -26,34 +50,41 @@ Holat o'zgarsa shu bo'limni yangilang.
 
 | Fayl | Qachon o'qiladi |
 |---|---|
-| `docs/00-ANALYSIS.md` | Dastlabki g'oya tahlili, topilgan xato va kamchiliklar, asosiy qarorlar sababi |
-| `docs/01-PRODUCT.md` | Mahsulot ko'lami, rollar, MVP chegarasi |
-| `docs/02-FEATURES.md` | Har bir ilova funksiyalari, ustuvorlik (P0/P1/P2) |
-| `docs/03-QUEUE-BOOKING.md` | **Eng muhim domen mantig'i**: navbat + bron, ETA, statuslar, chekka holatlar |
-| `docs/04-ARCHITECTURE.md` | Stek, tuzilma, real-time, xavfsizlik, infratuzilma |
-| `docs/05-DATA-MODEL.md` | Jadvallar, bog'lanishlar, invariantlar |
-| `docs/06-ROADMAP.md` | Fazalar, MVP rejasi, chiqarish mezonlari |
+| `docs/00-ANALYSIS.md` | Dastlabki g'oya tahlili va asosiy qarorlar sababi |
+| `docs/01-PRODUCT.md` | Mahsulot ko'lami, rollar, hisob-kitob rejimlari |
+| `docs/02-FEATURES.md` | Funksiyalar ro'yxati va ustuvorlik (P0/P1/P2) |
+| `docs/03-QUEUE-BOOKING.md` | **Eng muhim domen mantig'i**: navbat + bron, taxminiy vaqt, statuslar, kelish qoidalari |
+| `docs/04-ARCHITECTURE.md` | Stek, tuzilma, xavfsizlik, infratuzilma |
+| `docs/05-DATA-MODEL.md` | Jadvallar va invariantlar (aniq sxema: `backend/migrations/`) |
+| `docs/06-ROADMAP.md` | Fazalar va chiqarish mezonlari |
 | `docs/07-BUSINESS.md` | Monetizatsiya, bozorga chiqish, huquqiy masalalar, xatarlar |
-| `docs/08-OPEN-QUESTIONS.md` | Hal qilinmagan savollar va qabul qilingan qarorlar jurnali |
+| `docs/08-OPEN-QUESTIONS.md` | Ochiq savollar va **qarorlar jurnali** |
+| `docs/09-DEVELOPMENT.md` | **Kod bilan ishlash**: ishga tushirish, kod xaritasi, API, qoidalar, cheklovlar |
 
-Navbat, bron, vaqt yoki status bilan bog'liq har qanday kod yozishdan oldin `docs/03-QUEUE-BOOKING.md` ni o'qing.
+Navbat, bron, vaqt yoki status bilan bog'liq kod yozishdan oldin `docs/03-QUEUE-BOOKING.md` ni o'qing.
 
 ## O'zgarmas tamoyillar
 
-1. **Umumiy domen, tor interfeys.** Kod va ma'lumotlar bazasida `barber`, `barbershop` so'zlari ishlatilmaydi — `staff`, `business`, `service`. Keyin boshqa vertikallar (go'zallik saloni, massaj, avtomoyka) qayta yozmasdan qo'shiladi. "Sartarosh" faqat UI matnida.
-2. **Navbat = bugungi yozuvlar ro'yxati.** Alohida "navbat" va alohida "bron" tizimi yo'q. Hammasi bitta `appointment` jadvali. Batafsil: `docs/03`.
-3. **Ilovasiz mijoz ham navbatda.** Ko'chadan kirgan mijozni sartarosh 2 ta bosishda qo'shishi shart, aks holda jonli navbat yolg'on ko'rsatadi.
+1. **Umumiy domen, tor interfeys.** Kod va bazada `barber`, `barbershop` so'zlari yo'q — `staff`, `business`, `service`. "Sartarosh" faqat UI matnida. Boshqa vertikallar qayta yozmasdan qo'shiladi.
+2. **Navbat = bugungi yozuvlar ro'yxati.** Alohida "navbat" va "bron" tizimi yo'q — hammasi bitta `appointments` jadvali.
+3. **Ilovasiz mijoz ham navbatda.** Ko'chadan kirgan mijozni usta 2 ta bosishda qo'shadi, aks holda jonli navbat yolg'on ko'rsatadi.
 4. **Ikki marta bron bo'lmasligi DB darajasida kafolatlanadi** (PostgreSQL exclusion constraint), faqat ilova kodida emas.
-5. **Vaqt:** bazada UTC (`timestamptz`), ko'rsatishda `Asia/Tashkent`. Ish jadvali mahalliy vaqtda (`time` + biznes timezone) saqlanadi.
-6. **Pul:** butun son, so'mda (`bigint`). `float` ishlatilmaydi.
-7. **Tillar:** `uz` (lotin, asosiy), `ru`, keyin `en`. Hech qanday matn kodga qattiq yozilmaydi — faqat i18n kalitlari.
-8. **Sartarosh ilovasi juda sodda bo'lishi kerak.** Asosiy amallar (Boshladim / Tugatdim / Mijoz qo'shish) bitta ekranda, katta tugmalar, bir qo'l bilan.
-9. **Shaxsiy ma'lumotlar O'zbekiston hududidagi serverda saqlanadi** (`docs/07`, huquqiy bo'lim).
-10. **MVP dan tashqari narsa qo'shilmaydi** — avval `docs/06-ROADMAP.md` ga qarang. Yangi g'oya bo'lsa `docs/08` ga yozing.
+5. **Biznes mantiq faqat serverda.** Slot, taxminiy vaqt, status o'tishlari, ruxsatlar — backendda. Ilovalar faqat ko'rsatadi.
+6. **Vaqt:** bazada UTC (`timestamptz`), ko'rsatishda `Asia/Tashkent`. Ish jadvali mahalliy daqiqalarda saqlanadi.
+7. **Pul:** butun son, so'mda (`bigint`). `float` ishlatilmaydi.
+8. **Moliya maxfiyligi.** Usta faqat o'z tushumini ko'radi. Ega boshqalarnikini faqat `shared` rejimida ko'radi; `rent` rejimida faqat ijara to'lovini kuzatadi (`docs/01`, 4-bo'lim). Buni buzadigan endpoint yozilmaydi.
+9. **Tillar:** `uz` (lotin, asosiy) va `ru`. Matn kodga qattiq yozilmaydi — faqat `createI18n` lug'atlari orqali.
+10. **Usta ilovasi juda sodda.** Asosiy amallar (Boshladim / Tugatdim / + Mijoz) bitta ekranda, katta tugmalar, 2 bosishdan oshmaydi.
+11. **Dizayn:** faqat `packages/ui/src/theme.css` tokenlari. Yangi rang kerak bo'lsa — avval tokenga qo'shiladi.
+12. **Shaxsiy ma'lumotlar O'zbekiston hududidagi serverda saqlanadi** (`docs/07`, 4-bo'lim).
+13. **Ko'lamdan tashqari narsa qo'shilmaydi** — avval `docs/06-ROADMAP.md`. Yangi g'oya `docs/08` ga yoziladi.
 
 ## Ishlash tartibi
 
-- Egasi bilan muloqot tili: **o'zbekcha**. Kod, commit, identifikatorlar: inglizcha.
-- Muhim qaror qabul qilinsa — `docs/08-OPEN-QUESTIONS.md` dagi "Qarorlar jurnali"ga sana bilan yozing.
-- Hujjat va kod bir-biriga zid kelsa — egasidan so'rang, taxmin qilmang.
-- Buyruqlar (build/test/run) kod paydo bo'lgach shu yerga qo'shiladi.
+- Egasi bilan muloqot tili: **o'zbekcha**. Kod, identifikatorlar, commit xabarlari: inglizcha. Koddagi izohlar: o'zbekcha.
+- Har bir yakunlangan ish **commit va push** qilinadi (`main` tarmog'iga) — egasining doimiy ko'rsatmasi.
+- Muhim qaror qabul qilinsa — `docs/08-OPEN-QUESTIONS.md` dagi qarorlar jurnaliga sana bilan yoziladi.
+- API o'zgarsa: avval `packages/shared/src/types.ts`, keyin backend, keyin ilovalar; `docs/09` dagi API ro'yxati yangilanadi.
+- Baza o'zgarsa: `backend/migrations/` ga **yangi** raqamli `.sql` fayl (mavjudini tahrirlamang).
+- Backendga tegilgandan keyin: `pnpm test` va smoke test. Ilovaga tegilgandan keyin: shu ilovada `pnpm typecheck` va `pnpm build`.
+- Hujjat va kod bir-biriga zid kelsa — kod haqiqat; hujjatni tuzating va egasiga ayting.

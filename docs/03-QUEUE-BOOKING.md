@@ -64,6 +64,8 @@ Qoidalar:
 | `estimated_start` | Jonli taxmin — navbatning hozirgi holatiga qarab qayta hisoblanadi. |
 | `actual_start`, `actual_end` | Usta "Boshladim" / "Tugatdim" bosgan payt. |
 
+`estimated_start` bazada saqlanmaydi — har so'rovda navbatning hozirgi holatidan hisoblanadi (`services/schedule.ts` → `etaFor`).
+
 `scheduled_*` — va'da. `estimated_start` — hozirgi haqiqat. Mijozga ikkalasi ham kerak: "Yozilgan vaqtingiz 17:00, taxminan 17:10 da boshlanadi".
 
 ## 5. Bo'sh slotlarni hisoblash
@@ -72,29 +74,32 @@ Kirish: usta, sana, tanlangan xizmatlarning jami davomiyligi `D`.
 
 ```
 bo'sh_oraliqlar = ish_vaqti(usta, sana)
-                − rejali_tanaffuslar
-                − bloklangan_vaqtlar
-                − faol_yozuvlar(scheduled_start..scheduled_end)
+                − tanaffus / dam / bloklangan vaqtlar (time_off)
+                − faol yozuvlar (scheduled_start..scheduled_end + bufer)
+                − cho'zilib ketgan joriy xizmat (taxminiy tugashigacha)
 
-slotlar = har bir bo'sh oraliq ichida `slot_qadami` bilan,
+slotlar = har bir bo'sh oraliq ichida usta belgilagan qadam bilan,
           uzunligi ≥ D bo'lgan boshlanish nuqtalari
 ```
 
-Sozlamalar (usta darajasida, standart qiymat bilan):
+**Vaqt oralig'ini usta o'zi sozlaydi** (Biznes ilovasi → Bron sozlamalari). Sozlamalar `staff_members` da:
 
 | Parametr | Standart | Izoh |
 |---|---|---|
-| `slot_step_min` | 15 | Slot qadami |
+| `slot_step_min` | 30 | Slot qadami (10 / 15 / 20 / 30 / 45 / 60) |
 | `buffer_min` | 0 | Yozuvlar orasidagi tozalash vaqti |
-| `min_lead_min` | 0 | Kamida necha daqiqa oldin yozilish mumkin |
-| `max_advance_days` | 14 | Necha kun oldinga |
-| `auto_confirm` | true | |
-| `late_grace_min` | 10 | Kechikishga ruxsat |
+| `max_advance_days` | 14 | Necha kun oldinga yozilish mumkin |
+| `auto_confirm` | true | O'chirilsa — har bir yozuvni usta qo'lda tasdiqlaydi |
 | `accepts_online` | true | Ilovadan yozuv qabul qiladimi |
+| `auto_no_show` | true | Kelmagan mijozning bronini avtomatik bekor qilish (9-bo'lim) |
 
-Bugungi kun uchun: slot `max(hozir + min_lead, joriy_mijozning_taxminiy_tugashi)` dan oldin boshlanmaydi.
+Barcha ustalar uchun umumiy raqamlar `backend/src/config.ts` → `rules` da (mijoz kamida 10 daqiqa oldin yoziladi va h.k.).
 
-Davomiylik manbai (ustuvorlik tartibida): ustaning shu xizmat uchun o'z qiymati → salon katalogidagi qiymat. Faza 2 da: ustaning haqiqiy o'rtacha vaqti (`actual_end − actual_start` medianasi) asosida avtomatik taklif.
+**Alohida mijoz uchun o'zgartirish.** Usta yozuv qo'shayotganda yoki vaqtni surayotganda davomiylik va narxni shu mijoz uchun boshqacha kiritishi mumkin (`durationMin`, `price`). Mijoz esa bir necha xizmatni birga tanlaydi — davomiylik va narx yig'indisi olinadi.
+
+Slotlar soat to'riga tekislanadi (qadam 30 bo'lsa: 10:00, 10:30 …). Bo'sh oraliq to'rga tushmaydigan vaqtdan boshlansa (masalan ko'chadan mijoz 10:20 da tugaydi), o'sha vaqt ham slot sifatida taklif qilinadi — vaqt bekor ketmasligi uchun.
+
+Davomiylik manbai: ustaning o'z xizmatidagi qiymat (`services.duration_min`). Keyinroq: ustaning haqiqiy o'rtacha vaqti asosida avtomatik taklif.
 
 ## 6. "Eng yaqin vaqt" (jonli navbatga turish)
 
@@ -149,27 +154,44 @@ Qo'lda o'zgartirish faqat istisno yaratadi: "bugun tugatdim" (qolgan ish vaqtini
 
 ## 9. Kechikish va kelmay qolish
 
-**Mijoz kechiksa:**
-- `scheduled_start + late_grace_min` (10 daq) gacha joy saqlanadi.
-- Shundan keyin ustada "Kelmadi" tugmasi faollashadi. Usta xohlasa kutadi, xohlasa keyingi kelgan mijozni oladi.
-- Usta keyingi mijozni boshlasa — kechikkan yozuv avtomatik `no_show` bo'lmaydi; usta o'zi belgilaydi yoki navbat oxiriga suradi.
-- Hech narsa bosilmasa: `scheduled_end + 30 daq` da tizim ustadan so'raydi; javob bo'lmasa kun oxirida `no_show` emas, `completed` ham emas — `expired` (statistikani buzmaslik uchun).
+Egasi bilan kelishilgan qoida (2026-12-02). Raqamlar: `backend/src/config.ts` → `rules`.
 
-**Kelmaganlik oqibati (mijoz uchun):**
-- Hisob yuritiladi (oxirgi 60 kun).
-- 2 marta — ogohlantirish.
-- 3 marta — 14 kun davomida faqat "eng yaqin vaqt"ga (bugungi) yozilishi mumkin, oldindan bron yopiq.
-- Usta mijozni o'zi uchun bloklashi mumkin.
-- Faza 2: depozit.
+### Mijoz tomoni: kelishni tasdiqlash
 
-**Usta kechiksa:**
-- `estimated_start − scheduled_start ≥ 15 daq` bo'lsa, mijozga avtomatik bildirishnoma.
-- Usta "Kechikyapman 20 daq" bosishi mumkin — hammasi suriladi va xabar ketadi.
-- ≥ 30 daqiqa kechikishda mijozga jarimasiz bekor qilish taklif etiladi.
+| Qachon | Nima bo'ladi |
+|---|---|
+| Yozuvga **30 daqiqa** qolganda | Mijozga eslatma: "Kelasizmi?" — ikki tugma: **Kelaman** / **Kela olmayman**. Yozuvda `attendance = 'asked'`. |
+| Mijoz "Kelaman" bosdi | `attendance = 'yes'`, ustaga xabar boradi. |
+| Mijoz "Kela olmayman" bosdi | Yozuv bekor (`cancelled_by_client`), ustaga xabar, vaqt bo'shaydi. |
+| **Istalgan vaqtda** | Usta o'zi "Kelasizmi?" so'rovini yuborishi mumkin (yozuv menyusi → so'rash). Mijoz xuddi shu tugmalar bilan javob beradi. |
+| Vaqtdan **10 daqiqa oldin** | Mijoz usta oldida bo'lishi kerak (eslatma matnida aytiladi). Usta **"Keldi"** deb belgilaydi (`arrived_at`). |
+| Belgilangan vaqt keldi, "Keldi" belgilanmagan | Ustaga ogohlantirish: "Mijoz keldimi? 5 daqiqada belgilanmasa yozuv bekor bo'ladi". |
+| Vaqtdan **5 daqiqa** o'tdi, hali belgilanmagan | Bron **avtomatik bekor** bo'ladi (`no_show`), ikkala tomonga xabar. |
 
-**Bekor qilish:**
-- Mijoz: istalgan vaqt. `scheduled_start` ga 30 daqiqadan kam qolganda bekor qilish "kech bekor qilish" deb hisoblanadi (hisobga olinadi, lekin `no_show` dan yengil).
-- Usta: sabab ko'rsatishi shart; mijozga darhol xabar; usta bekor qilishlari statistikasi yuritiladi va reytingga ta'sir qiladi (Faza 2).
+Avtomatik bekor qilishning himoya shartlari (yolg'on bekor qilmaslik uchun):
+- Faqat ilova orqali yoki usta oldindan yozib qo'ygan yozuvlarga tegishli. Ko'chadan kirgan mijoz qo'shilganda avtomatik "keldi" deb belgilanadi.
+- Usta "Boshladim"ni bossa — bu ham kelganlikni bildiradi.
+- **Usta band bo'lsa** (oldingi mijoz cho'zilgan) bekor qilinmaydi — kechikish ustaning o'zida.
+- Usta bu qoidani o'zi uchun o'chirib qo'yishi mumkin (`auto_no_show = false`) — unda "Kelmadi"ni qo'lda bosadi.
+
+**Soxta bronni aniqlash.** Usta yozuvdagi mijoz telefon raqamini ko'radi va istalgan vaqtda qo'ng'iroq qilishi mumkin (ilovada "Qo'ng'iroq" tugmasi). Mijozning oldingi kelmay qolishlari soni ham ustaga ko'rinadi.
+
+### Kelmaganlik oqibati (mijoz uchun)
+- Hisob oxirgi 60 kun bo'yicha yuritiladi.
+- **3 marta** kelmagan mijoz faqat **bugungi kunga** yozila oladi (oldindan bron yopiladi), toki eski holatlar 60 kunlik oynadan chiqmaguncha.
+- Admin panelda kelmaganlar soni ko'rinadi; admin foydalanuvchini bloklashi mumkin.
+- Keyingi bosqich: oldindan to'lov / depozit.
+
+### Usta vaqtni o'zgartirsa
+Usta yozuvni oldinga yoki orqaga sursa (`reschedule`), mijozga darhol xabar boradi: eski vaqt → yangi vaqt, va kelishni qayta tasdiqlash so'raladi. Eslatma hisoblagichlari yangi vaqt bo'yicha qaytadan boshlanadi.
+
+### Usta kechiksa
+- Taxminiy boshlanish rejadan **15+ daqiqa** surilsa (oldingi mijoz cho'zilgani sababli), mijozga avtomatik xabar: "Usta kechikmoqda, taxminan HH:MM da boshlanadi". Kechikish yana 10+ daqiqaga oshsa — qayta xabar.
+
+### Bekor qilish
+- Mijoz: boshlanmagan yozuvni istalgan vaqt bekor qila oladi.
+- Usta: ilova orqali kelgan mijoz yozuvini bekor qilishda sabab yozishi shart; mijozga darhol xabar boradi.
+- Usta salondan chiqarilsa, uning kelajakdagi yozuvlari bekor qilinadi va mijozlarga xabar boradi.
 
 ## 10. Suiiste'moldan himoya
 
@@ -199,9 +221,11 @@ ETA qayta hisobi usta bo'yicha ketma-ket bajariladi (advisory lock yoki usta bo'
 
 ## 12. Xizmat cho'zilib, keyingi bron bilan kesishsa
 
-`scheduled_*` o'zgartirilmaydi (bu tarixiy va'da), faqat `estimated_start` suriladi. Constraint `scheduled` oraliqlar bo'yicha ishlaydi, shuning uchun haqiqiy kechikish uni buzmaydi.
+`scheduled_*` o'zgartirilmaydi (bu tarixiy va'da), faqat taxminiy boshlanish suriladi. Constraint `scheduled` oraliqlar bo'yicha ishlaydi, shuning uchun haqiqiy kechikish uni buzmaydi.
 
-Usta ko'chadan mijoz qo'shmoqchi, lekin bo'shliq yetmaydi (masalan 25 daqiqa bo'shliq, xizmat 30 daqiqa): tizim ogohlantiradi — "17:00 dagi mijoz ~5 daqiqa kechikadi. Baribir qo'shilsinmi?" Usta qaror qiladi. Bunda yozuv `scheduled_end` i keyingi bron boshlanishigacha qisqartirilgan holda saqlanadi, haqiqiy kechikish ETA orqali aks etadi.
+Usta mijoz qo'shmoqchi, lekin bo'shliq yetmaydi (masalan keyingi brongacha 25 daqiqa, xizmat 30 daqiqa): server `409 WOULD_OVERLAP` qaytaradi — "Keyingi mijoz taxminan 5 daqiqa kechikadi. Baribir qo'shilsinmi?". Usta rozi bo'lsa so'rov `squeeze: true` bilan qayta yuboriladi: yozuvning `scheduled_end` i keyingi bron boshlanishigacha qisqartiriladi, `total_duration_min` esa haqiqiy davomiylikni saqlaydi — kechikish taxminiy vaqt orqali aks etadi.
+
+Tanlangan boshlanish vaqtining o'zi band bo'lsa — `409 SLOT_TAKEN`, qo'shilmaydi.
 
 ## 13. Bir necha xizmat
 
@@ -211,25 +235,30 @@ Yakuniy to'langan summa (`final_amount`) alohida — usta tugatishda o'zgartira 
 
 ## 14. Real-time
 
-Hodisalar (server → mijozlar):
-- `staff.queue.updated` — usta navbati o'zgardi (usta sahifasini ko'rayotganlar va shu ustaga yozilganlar uchun)
-- `appointment.updated` — aniq yozuv o'zgardi (egasi va usta uchun)
-- `staff.status.changed`
+Kanal: **Server-Sent Events** — `GET /v1/events?staff=id1,id2&token=…`.
+- `staff:{id}` mavzusi — usta navbati o'zgardi (usta sahifasini ko'rayotganlar uchun, kirishsiz ham).
+- `user:{id}` mavzusi — shaxsiy: bildirishnoma keldi, mening yozuvim o'zgardi (token bo'lsa).
 
-Kanal: WebSocket; uzilganda — qayta ulanish va to'liq holatni REST orqali qayta olish (hodisalarga tayanib qolmaslik). Ro'yxat ekranlarida real-time shart emas — ochilganda va pastga tortib yangilanadi.
+Hodisa tarkibida ma'lumot yo'q — u faqat "qayta so'ra" signali. Ilova hodisa kelganda, ulanish tiklanganda va oyna qayta ko'ringanda ma'lumotni REST orqali yangilaydi (`useEvents`, `packages/ui/src/domain.tsx`). Ro'yxat ekranlarida jonli kanal shart emas.
 
-Push bildirishnoma — ilova yopiq bo'lganda. Push yuborilishi kafolatlanmagan, shuning uchun muhim hodisalar (bekor qilindi, navbat yaqin) uchun Faza 2 da SMS/Telegram zaxira.
+Hozir hodisalar shinasi server jarayoni ichida (`services/notify.ts`). Bir nechta server nusxasi bo'lganda Redis pub/sub ga almashtiriladi.
+
+Ilova yopiq bo'lganda xabar yetkazish (push / Telegram / SMS) hali yo'q — `docs/09`, cheklovlar.
 
 ## 15. Rejalashtirilgan vazifalar (background jobs)
 
-| Vazifa | Qachon |
+`backend/src/jobs.ts` — har 30 soniyada:
+
+| Vazifa | Shart |
 |---|---|
-| Eslatma yuborish | `scheduled_start − 60 daq` (oldindan bron bo'lsa) |
-| "Navbatingiz yaqin" | Oldinda 1 kishi qolganda yoki `estimated_start − 15 daq` |
-| `pending` muddati | Yaratilgandan 15 daq keyin → `expired`, mijozga xabar |
-| Yopilmagan yozuvlar | Ustaga so'rov; kun oxirida tozalash |
-| Baholash taklifi | `completed` dan 30 daq keyin |
-| Kun oxiri | Ish vaqti tugagach `in_progress` qolgan bo'lsa ustaga eslatma |
+| Eslatma + "Kelasizmi?" | Yozuvga ≤ 30 daqiqa qolgan, hali yuborilmagan (yozuv kamida 20 daqiqa oldin yaratilgan bo'lsa) |
+| Ustaga "Mijoz keldimi?" | Vaqt keldi, `arrived_at` yo'q |
+| Avtomatik `no_show` | Vaqtdan 5 daqiqa o'tdi, kelmagan, usta band emas, `auto_no_show` yoqilgan |
+| `pending` muddati | 15 daqiqada tasdiqlanmadi yoki vaqti o'tdi → `expired` |
+| Kechikish xabari | Taxminiy boshlanish rejadan 15+ daqiqa kech |
+| Baholash taklifi | `completed` dan 20 daqiqa keyin |
+
+Soatiga bir marta: eski kirish kodlari va muddati o'tgan sessiyalar tozalanadi.
 
 ## 16. Sinovdan o'tkazilishi shart bo'lgan holatlar
 

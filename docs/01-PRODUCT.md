@@ -26,12 +26,28 @@ Bitta telefon raqam = bitta foydalanuvchi. Bitta foydalanuvchi ham mijoz, ham us
 
 ## 4. Biznes turlari
 
-| Tur | Tavsif | MVP da |
+| Tur | Tavsif | Holat |
 |---|---|---|
-| Yakka usta | 1 kishi, o'zi ega | Ha |
-| Salon | 2–10 usta, 1 ega | Ha |
-| Kreslo ijarasi | Ustalar mustaqil, joy umumiy | Ha, salon sifatida; moliya har ustada alohida |
-| Tarmoq | Bir egada bir necha filial | Yo'q (Faza 3). Model bunga tayyor bo'lishi kerak |
+| Yakka usta | 1 kishi, o'zi ega | Bor |
+| Salon | Bir necha usta, 1 ega | Bor |
+| Tarmoq | Bir egada bir necha filial | Yo'q (keyinroq). Model bunga tayyor bo'lishi kerak |
+
+### Hisob-kitob rejimlari (`businesses.finance_mode`)
+
+O'zbekistondagi ko'pchilik sartaroshxonalarda ustalar **o'rin ijarasi** asosida ishlaydi: egaga belgilangan ijara to'laydi, tushumi haqida hech kimga hisobot bermaydi. Shuning uchun moliya ko'rinishi salon yaratilganda tanlanadi (ega keyin o'zgartira oladi):
+
+| Rejim | Kim nimani ko'radi | Qachon mos |
+|---|---|---|
+| `shared` — umumiy hisob | Ega barcha ustalarning tushumi va yozuvlarini ko'radi (umumiy hisobot). Usta — faqat o'zinikini. | Ustalar foizga ishlaydigan salon |
+| `rent` — ijara | Ega ustalarning tushumini **ko'rmaydi**. Faqat har bir ustaning oylik ijara to'lovini kuzatadi (belgilangan summa, to'langan/to'lanmagan). Usta — o'z tushumi va o'z ijara holatini ko'radi. | Kreslo ijarasi |
+| `private` — mustaqil | Hech kim boshqanikini ko'rmaydi, ijara ham kuzatilmaydi. "Ega" faqat salon sahifasini (nom, manzil, rasm) va jamoani boshqaradi. | Ustalar o'zaro teng, yoki ega dasturda qatnashmaydi |
+
+Har qanday rejimda:
+- Usta **faqat o'z** tushumi va hisobotini ko'radi.
+- Salonni sozlash, ustani qo'shish/chiqarish — faqat egada.
+- Platforma admini hammasini ko'radi (nazorat uchun).
+
+Ega dasturdan umuman foydalanmaydigan holat: ustalardan biri salonni o'zi yaratadi (`private` rejimida) va qolganlarni taklif kodi bilan qo'shadi.
 
 ## 5. Mahsulot qismlari
 
