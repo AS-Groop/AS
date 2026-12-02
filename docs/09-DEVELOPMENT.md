@@ -26,18 +26,45 @@ Telefonda sinash: kompyuter va telefon bitta Wi-Fi da bo'lsa, `http://<kompyuter
 
 ### Sinov akkauntlari (namunaviy ma'lumotlar)
 
-| Telefon | Kim | Salon | Hisob-kitob rejimi |
-|---|---|---|---|
-| +998 90 000 00 01 | Ega + usta | Barber House | `shared` |
-| +998 90 000 00 02, 03 | Usta | Barber House | |
-| +998 90 000 00 04 | Ega + usta | Old School Barbershop | `rent` |
-| +998 90 000 00 05, 06 | Usta | Old School Barbershop | |
-| +998 90 000 00 07 | Yakka usta | Usta Aziz | `private` |
-| +998 90 000 00 08, 09 | Ega, usta | Gentlemen's Club | `shared` |
-| +998 90 000 00 10, 11 | Ega, usta | Fade Zone | `rent` |
-| +998 91 000 00 01 … 08 | Mijozlar | | |
+Parol yo'q: telefon raqam kiritiladi, kod ekranda ("Sinov rejimi. Kod: …") va server jurnalida ko'rinadi. Faqat admin login/parol bilan kiradi: `admin` / `admin12345`.
 
-Istalgan boshqa raqam bilan kirilsa yangi foydalanuvchi yaratiladi. Kod ekranda ("Sinov rejimi. Kod: …") va server jurnalida ko'rinadi.
+`pnpm db:demo` — namunaviy ma'lumotlarni qaytadan yaratadi (16 salon, 35 usta, 40 mijoz, ~1700 yozuv; admin va shablonlardan boshqa hamma narsa o'chiriladi). "Bugungi" navbatlar buyruq ishga tushgan paytga nisbatan quriladi, shuning uchun ertasi kuni eskiradi — qayta ishga tushiring. Generator: `backend/src/demo.ts`.
+
+**Biznes ilovasi** — `+998 90 000 00 NN`:
+
+| NN | Kim | Salon (rejim) | Bugungi holat |
+|---|---|---|---|
+| 01 | Ega + usta | Barber House (`shared`) | Band, navbatda 3 kishi + ilovadan bron |
+| 02 | Usta | Barber House | Bo'sh; qo'lda tasdiqlash yoqilgan — tasdiq kutayotgan yozuvlar (15 daqiqada muddati o'tadi) |
+| 03 | Usta | Barber House | Tanaffusda |
+| 04 | Ega + usta | Old School Barbershop (`rent`) | Band, xizmat cho'zilgan — keyingi mijoz kelib kutmoqda; ijara to'lovlari bor |
+| 05, 06 | Usta | Old School Barbershop | 05 — ishni erta tugatgan; 06 — bo'sh |
+| 07 | Yakka usta | Usta Aziz (`private`) | Band |
+| 08, 09 | Ega, usta | Gentlemen's Club (`shared`) | |
+| 10, 11 | Ega, usta | Fade Zone (`rent`) | 10 — onlayn yozuv o'chirilgan |
+| 12–15 | Ega + 3 usta | Chorsu Barber (`rent`) | |
+| 16–18 | Ega + 2 usta | Kings Barbershop (`shared`) | 17 — mijozlardan yashirilgan usta |
+| 19–20 | | Bro's Cut (`private`) | |
+| 21–23 | | Sharq Sartaroshxonasi (`rent`) | |
+| 24–25 | | Top Fade Studio (`shared`) | |
+| 26 | Yakka usta | Usta Rahim (`private`) | |
+| 27–29 | | Blade & Comb (`shared`) | |
+| 30–31, 32 | | Yangi Avlod Barber, Style Men | **Moderatsiyada** |
+| 33 | | Test Salon 123 | **Rad etilgan** |
+| 34–35 | | Golden Scissors | **To'xtatilgan** |
+
+Ustalar holati har 6 tadan takrorlanadi: band + navbat → bo'sh + tasdiq kutmoqda → tanaffus → cho'zilgan xizmat → erta tugatgan → bo'sh.
+
+**Mijoz ilovasi** — `+998 91 000 00 NN` (01–40):
+
+| NN | Kim |
+|---|---|
+| 01 | Akmal — asosiy sinov mijozi: bugungi bron ("Kelasizmi?" so'rovi bilan), ertangi bron, tarix, baholanmagan tashriflar, sevimlilar, bildirishnomalar |
+| 06 | G'ayrat — 3 marta kelmagan: faqat bugungi kunga yozila oladi |
+| 40 | Ulug'bek — admin tomonidan bloklangan |
+| qolganlari | Oddiy mijozlar, tarix va baholar bilan |
+
+Istalgan boshqa raqam bilan kirilsa yangi foydalanuvchi yaratiladi.
 
 ## 2. Kod xaritasi
 

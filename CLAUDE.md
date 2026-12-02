@@ -32,9 +32,9 @@ pnpm db:reset         # ishlab chiqish bazasini tozalash (server to'xtatilgan bo
 ```
 
 - Baza: ishlab chiqishda **ichki PostgreSQL** o'zi ishga tushadi (`backend/.data/`, port 54329) — hech narsa o'rnatish shart emas. Productionda `DATABASE_URL` beriladi.
-- Namunaviy ma'lumotlar (5 salon, 11 usta) birinchi ishga tushirishda yuklanadi.
+- Namunaviy ma'lumotlar (16 salon, 35 usta, 40 mijoz, barcha holatdagi yozuvlar) birinchi ishga tushirishda yuklanadi. "Bugungi" navbatlar eskirsa: `pnpm db:demo` (server ishlab tursa ham bo'ladi).
 - Kirish kodi (SMS) hozircha yuborilmaydi: sinov rejimida kod ekranda ko'rsatiladi.
-- Sinov akkauntlari: ustalar `+998 90 000 00 01` … `11` (01 — "Barber House" egasi); admin — login `admin`, parol `admin12345` (`ADMIN_PASSWORD` bilan o'zgartiriladi).
+- Sinov akkauntlari: ustalar `+998 90 000 00 01` … `35` (01 — "Barber House" egasi), mijozlar `+998 91 000 00 01` … `40` (01 — asosiy sinov mijozi); admin — login `admin`, parol `admin12345` (`ADMIN_PASSWORD` bilan o'zgartiriladi).
 - To'liq yo'riqnoma, kod xaritasi va API ro'yxati: **`docs/09-DEVELOPMENT.md`**.
 
 ## Hozirgi holat (2026-12-02)
