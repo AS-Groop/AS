@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch --clear-screen=false src/main.ts",
+    "dev": "node --import tsx --watch-path=src --watch-preserve-output src/main.ts",
     "start": "tsx src/main.ts",
     "test": "tsx --test src/domain/*.test.ts",
     "smoke": "tsx scripts/smoke.ts",
