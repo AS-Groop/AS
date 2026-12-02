@@ -6,7 +6,25 @@ import { addDays, localDate, localMidnight } from './domain/tz.ts';
 import { recalcRating } from './services/appointments.ts';
 
 const TZ = 'Asia/Tashkent';
-const img = (seed: string, w = 800, h = 600) => `https://picsum.photos/seed/${seed}/${w}/${h}`;
+// Namunaviy rasmlar — faqat mavzuga oid (sartaroshxona, erkaklar sochi, ustalar). Har biri ko'z bilan tekshirib tanlangan.
+// Manba: Unsplash va Pexels (bepul litsenziya). Haqiqiy salonlar o'z rasmlarini yuklaydi.
+const un = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&q=75`;
+const px = (id: string, w: number, h: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}&fit=crop`;
+type Img = (w: number, h: number) => string;
+const U = (id: string): Img => (w, h) => un(id, w, h);
+const P = (id: string): Img => (w, h) => px(id, w, h);
+/** Salon ichki ko'rinishi va asboblar — muqova va galereya uchun */
+const SHOP: Img[] = [U('1585747860715-2ba37e788b70'), P('1813272'), U('1536520002442-39764a41e987'), P('705255'), P('4969838'), U('1512690459411-b9245aed614b'),
+  U('1621605815971-fbc98d665033'), U('1587909209111-5097ee578ec3'), P('3992874')];
+/** Ish jarayoni va natijalar — portfolio uchun */
+const WORK: Img[] = [U('1503951914875-452162b0f3f1'), U('1599351431202-1e0f0137899a'), U('1622286342621-4bd786c2447c'), U('1605497788044-5a32c7078486'), U('1493256338651-d82f7acb2b38'),
+  U('1517832606299-7ae9b720a186'), U('1532710093739-9470acff878f'), U('1567894340315-735d7c361db0'), U('1593702275687-f8b402bf1fb5'), U('1596728325488-58c87691e9af'),
+  U('1598524374912-6b0b0bab43dd'), P('1570807'), P('897262'), P('2040189'), P('3998429'), P('1319461'), P('2076930'), P('7697394'), P('1453005'), P('2809652'),
+  P('4625615'), P('2068672'), P('1805600'), P('3998419')];
+/** Usta portretlari */
+const FACE: Img[] = [U('1506794778202-cad84cf45f1d'), U('1507003211169-0a1dd7228f2d'), U('1500648767791-00dcc994a43e'), U('1472099645785-5658abf4ff4e'), U('1519085360753-af0119f7cbe7'),
+  U('1522075469751-3a6694fb2f61'), U('1560250097-0b93528c311a'), U('1531427186611-ecfd6d936c79'), U('1492562080023-ab3db95bfbce'), U('1463453091185-61582044d556')];
+const at = (list: Img[], i: number) => list[i % list.length];
 
 type Mode = 'shared' | 'rent' | 'private';
 interface Biz { name: string; address: string; landmark: string; lat: number; lng: number; mode: Mode; desc: string; staff: string[]; status?: string; reason?: string }
@@ -101,7 +119,7 @@ export async function fillDemo() {
         bizId = (await db.one(`insert into businesses (name, description, phone, address, landmark, lat, lng, finance_mode, status, rejection_reason, cover_url, photos, created_by, created_at)
           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) returning id`,
           [b.name, b.desc, `+99871200${String(1000 + bi * 7)}`, b.address, b.landmark, b.lat, b.lng, b.mode, status, b.reason ?? null,
-            live ? img(`as-biz-${bi}`, 1200, 700) : null, JSON.stringify(live ? [img(`as-in-${bi}a`), img(`as-in-${bi}b`)] : []),
+            live ? at(SHOP, bi)(1200, 700) : null, JSON.stringify(live ? [at(SHOP, bi + 3)(900, 600), at(WORK, bi * 2)(900, 600), at(SHOP, bi + 6)(900, 600)] : []),
             user.id, new Date(now - (status === 'pending_review' ? int(1, 20) * 60 * MIN : int(20, 100) * 24 * 60 * MIN))])).id;
         if (status !== 'pending_review') {
           await db.q(`insert into admin_audit_log (admin_id, action, target_type, target_id, payload, created_at) values ($1,$2,'business',$3,$4,$5)`,
@@ -113,7 +131,7 @@ export async function fillDemo() {
       const staff = await db.one(`insert into staff_members (user_id, business_id, role, display_name, bio, experience_years, rent_amount, avatar_url, status,
           slot_step_min, auto_confirm, accepts_online, auto_no_show) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) returning id`,
         [user.id, bizId, idx === 0 ? 'owner' : 'staff', staffName, pick(BIOS), int(2, 18), b.mode === 'rent' && idx > 0 ? pick([1_200_000, 1_500_000, 2_000_000]) : null,
-          live && staffIdx % 3 !== 2 ? img(`as-st-${staffIdx}`, 300, 300) : null, hidden ? 'hidden' : 'active',
+          live && staffIdx % 3 !== 2 ? at(FACE, staffIdx)(300, 300) : null, hidden ? 'hidden' : 'active',
           pick([15, 30, 30, 30, 20]), scenario !== 1, staffIdx !== 9, staffIdx % 4 !== 3]);
       const me = { biz: bizId, staff: staff.id, staffUser: user.id };
       allStaff.push({ id: staff.id, userId: user.id, bizId, name: staffName, active: live && !hidden });
@@ -134,7 +152,7 @@ export async function fillDemo() {
       const active = svc.filter((s) => s.is_active);
       const one = () => [pick(active.slice(0, 4))];
       const combo = () => (chance(0.25) && active.length > 1 ? [active[0], active[1]] : one());
-      if (live) for (let p = 0; p < int(0, 6); p++) await db.q(`insert into portfolio (staff_id, url, sort) values ($1,$2,$3)`, [staff.id, img(`as-pf-${staffIdx}-${p}`, 600, 600), p]);
+      if (live) for (let p = 0; p < int(0, 6); p++) await db.q(`insert into portfolio (staff_id, url, sort) values ($1,$2,$3)`, [staff.id, at(WORK, staffIdx * 5 + p)(600, 600), p]);
 
       if (live) {
         // ---- Tarix: oxirgi 35 kun, barcha yakuniy holatlar
